@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<!-- Mirrored from /politica by HTTrack Website Copier/3.x [XR&CO], Mon, 07 Dec 2026 20:59:43 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Uso Avançada / Terms of Service - Kokoro Scans</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <!-- Alpine.js para Alternância Dinâmica de Idioma -->
+    <script defer src="assets/alpine.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#07090e] text-gray-300 antialiased font-sans min-h-screen flex flex-col justify-between relative overflow-x-hidden" x-data="{ lang: 'pt' }">
+
+    <!-- Gradientes de Fundo Estilizados (Estilo Padrão do Site) -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-900/5 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-purple-900/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8 relative z-10 w-full flex-grow">
+        
+        <!-- Barra Superior: Voltar + Seletor de Idioma -->
+        <div class="flex items-center justify-between mb-8 border-b border-white/5 pb-4">
+            <!-- Botão Voltar -->
+            <a href="index.html" class="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors group">
+                <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
+                <span x-show="lang === 'pt'">Voltar para o Início</span>
+                <span x-show="lang === 'en'">Back to Home</span>
+            </a>
+
+            <!-- Seletor de Idioma -->
+            <div class="flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/10 text-xs font-semibold">
+                <button @click="lang = 'pt'" :class="lang === 'pt' ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-white'" class="px-3 py-1.5 rounded-md transition-all">
+                    Português (PT)
+                </button>
+                <button @click="lang = 'en'" :class="lang === 'en' ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-white'" class="px-3 py-1.5 rounded-md transition-all">
+                    English (EN)
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= VERSÃO EM PORTUGUÊS ================= -->
+        <div x-show="lang === 'pt'" x-transition class="space-y-6">
+            <!-- Cabeçalho -->
+            <div class="space-y-4 mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-400">Termos Legais e Diretrizes</span>
+                <h1 class="text-3xl sm:text-4xl font-black bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent uppercase tracking-wider">Política de Uso e Serviço</h1>
+                <p class="text-gray-500 text-sm">Última atualização oficial: Julho de 2026</p>
+            </div>
+
+            <!-- Conteúdo detalhado -->
+            <div class="space-y-6 text-sm sm:text-base leading-relaxed text-gray-400">
+                <p>Bem-vindo à plataforma da <strong class="text-white">Kokoro Scans</strong>. Ao acessar este site, interagir com nossos links externos, ler os capítulos disponibilizados ou participar da nossa comunidade no Discord, você concorda de maneira irrevogável com os termos, condições e diretrizes técnicas e éticas listadas abaixo. Se você não concordar com qualquer uma dessas cláusulas, recomendamos interromper o uso imediato dos nossos serviços.</p>
+                
+                <h2 class="text-xl font-bold text-white mt-8 mb-2 flex items-center gap-2 border-b border-white/5 pb-2">
+                    <i data-lucide="ban" class="w-5 h-5 text-red-400"></i> 1. Natureza Não Comercial e Fins Lucrativos
+                </h2>
+                <p>A Kokoro Scans opera sob um modelo estritamente voluntário, feito por fãs e direcionado exclusivamente para a comunidade leitora. Nós não detemos direitos autorais sobre as artes ou enredos das obras.</p>
+                <ul class="space-y-2 pl-6 list-disc">
+                    <li><span class="text-white font-medium">Proibição Total de Monetização:</span> É expressamente vetada a revenda, a locação, o trancamento de capítulos sob sistemas de assinatura paga (como Patreon, Apoia.se, ou similares com entrega de arquivos traduzidos), ou o uso de paywalls de qualquer tipo.</li>
+                    <li><span class="text-white font-medium">Doações Voluntárias:</span> Eventuais campanhas de arrecadação financeira promovidas pela nossa equipe servem exclusivamente para custear a manutenção do servidor do site, compra de volumes digitais oficiais (Raws) e ferramentas de edição, sem dar qualquer direito comercial aos doadores.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-white mt-8 mb-2 flex items-center gap-2 border-b border-white/5 pb-2">
+                    <i data-lucide="share-2" class="w-5 h-5 text-blue-400"></i> 2. Propriedade Intelectual, Distribuição e Agregadores
+                </h2>
+                <p>Nossas edições de imagens, traduções textuais e adaptações linguísticas demandam esforço cirúrgico de cronogramas. Para o compartilhamento correto:</p>
+                <ul class="space-y-2 pl-6 list-disc">
+                    <li><strong class="text-white">Preservação Integral das Marcas:</strong> Agregadores de mangá ou canais em redes sociais que re-hospedarem nossos capítulos estão proibidos de remover, ocultar, cortar ou modificar as marcas d'água e as páginas de créditos contendo os nomes do Tradutor, Revisor, Cleaner, Redrawer e Typesetter.</li>
+                    <li><strong class="text-white">Proteção contra Web-Scraping e IA:</strong> É expressamente proibido o uso de robôs, crawlers ou scripts automatizados para extrair nossas traduções com a finalidade de alimentar modelos de inteligência artificial de tradução ou gerar lucro para portais terceiros sem autorização prévia da administração.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-white mt-8 mb-2 flex items-center gap-2 border-b border-white/5 pb-2">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-yellow-500"></i> 3. Cláusula de Transitoriedade de Conteúdo
+                </h2>
+                <p>Em conformidade com o nosso <a href="dmca.html" class="text-blue-400 hover:underline">Aviso de DMCA</a>, todo e qualquer capítulo de mangá traduzido pela Kokoro Scans possui um caráter estritamente transitório e de divulgação cultural.</p>
+                <ul class="space-y-2 pl-6 list-disc">
+                    <li>Comprometemo-nos a descontinuar as postagens e deletar os arquivos dos nossos índices públicos tão logo a obra receba um anúncio de licenciamento oficial em território nacional pelas editoras competentes.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-white mt-8 mb-2 flex items-center gap-2 border-b border-white/5 pb-2">
+                    <i data-lucide="users" class="w-5 h-5 text-purple-400"></i> 4. Código de Conduta da Comunidade e Moderação
+                </h2>
+                <p>O ecossistema digital da Kokoro Scans (site e redes) é monitorado constantemente. Comportamentos inadequados descritos a seguir resultarão em banimento permanente de todos os nossos serviços (incluindo bloqueio de IP no site):</p>
+                <ul class="space-y-2 pl-6 list-disc text-gray-400">
+                    <li>Discurso de ódio, manifestações preconceituosas de qualquer matriz, perseguição (bullying), assédio moral/sexual ou exposição de informações privadas (doxxing) de leitores ou membros da equipe.</li>
+                    <li>Ataques, insultos ou cobranças em tom grosseiro exigindo o lançamento imediato de capítulos. Nós operamos com base no tempo livre dos nossos integrantes.</li>
+                    <li>A pirataria de links que não pertençam ao ecossistema da Kokoro Scans dentro do nosso chat comunitário, bem como o vazamento (leaks) de spoilers antes dos lançamentos oficiais dos autores.</li>
+                </ul>
+
+                <!-- Caixa de Destaque -->
+                <div class="bg-blue-500/10 border border-blue-500/20 rounded-xl p-5 my-6 flex gap-4 items-start">
+                    <i data-lucide="heart-handshake" class="w-6 h-6 text-blue-400 shrink-0 mt-0.5"></i>
+                    <div>
+                        <h3 class="font-semibold text-white text-sm mb-1">Apoie Legitimamente os Autores Oficiais</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Nossa missão é puramente de fã para fã. Nós incentivamos com veemência que, sempre que possível, você apoie a indústria comprando os volumes físicos ou digitais licenciados e acompanhando os aplicativos oficiais de leitura das editoras internacionais (como MANGA Plus, Shonen Jump, BookWalker, etc).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ENGLISH VERSION ================= -->
+        <div x-show="lang === 'en'" x-transition class="space-y-6">
+            <!-- Header -->
+            <div class="space-y-4 mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-400">Legal Terms and Guidelines</span>
+                <h1 class="text-3xl sm:text-4xl font-black bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent uppercase tracking-wider">Terms of Service</h1>
+                <p class="text-gray-500 text-sm">Last official update: July 2026</p>
+            </div>
+
+            <!-- Detailed Content -->
+            <div class="space-y-6 text-sm sm:text-base leading-relaxed text-gray-400">
+                <p>Welcome to the <strong class="text-white">Kokoro Scans</strong> platform. By accessing this website, interacting with our external links, reading the provided chapters, or participating in our Discord community, you irrevocably agree to the terms, conditions, and technical/ethical guidelines listed below. If you do not agree with any of these clauses, we recommend that you immediately stop using our services.</p>
+                
+                <h2 class="text-xl font-bold text-white mt-8 mb-2 flex items-center gap-2 border-b border-white/5 pb-2">
+                    <i data-lucide="ban" class="w-5 h-5 text-red-400"></i> 1. Non-Commercial Nature and Fan-Driven Purposes
+                </h2>
+                <p>Kokoro Scans operates under a strictly volunteer model, made by fans for fans. We do not hold copyrights over the original artwork, characters, or plotlines of the translated works.</p>
+                <ul class="space-y-2 pl-6 list-disc">
+                    <li><span class="text-white font-medium">Total Monetization Ban:</span> It is strictly forbidden to resell, lease, lock chapters under paid subscription systems (such as Patreon, SubscribeStar, or similar formats with active file rewards), or implement paywalls of any kind.</li>
+                    <li><span class="text-white font-medium">Voluntary Contributions:</span> Any financial crowdfunding campaigns promoted by our team serve exclusively to pay for website server maintenance, the purchase of digital raws, and editing software, without granting any commercial rights to donors.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-white mt-8 mb-2 flex items-center gap-2 border-b border-white/5 pb-2">
+                    <i data-lucide="share-2" class="w-5 h-5 text-blue-400"></i> 2. Intellectual Property, Distribution, and Aggregators
+                </h2>
+                <p>Our image editing, text translation, and localized adaptations demand surgical schedules. For appropriate distribution, you must follow these rules:</p>
+                <ul class="space-y-2 pl-6 list-disc">
+                    <li><strong class="text-white">Full Credit Preservation:</strong> Manga aggregator platforms or social media channels that re-host our chapters are strictly prohibited from removing, blurring, cropping, or modifying watermarks and credit pages that list the names of the Translator, Proofreader, Cleaner, Redrawer, and Typesetter.</li>
+                    <li><strong class="text-white">Scraping and AI Model Protection:</strong> It is forbidden to use bots, crawlers, or automated scripts to scrape our data or use our localized translations to train Artificial Intelligence translation engines or generate profit for third-party networks.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-white mt-8 mb-2 flex items-center gap-2 border-b border-white/5 pb-2">
+                    <i data-lucide="shield-alert" class="w-5 h-5 text-yellow-500"></i> 3. Transitory Content Clause
+                </h2>
+                <p>In alignment with our <a href="dmca.html" class="text-blue-400 hover:underline">DMCA Notice</a>, every single manga chapter translated by Kokoro Scans has a strictly transitory and cultural promotion purpose.</p>
+                <ul class="space-y-2 pl-6 list-disc">
+                    <li>We officially pledge to stop updating and completely remove the files from our public index as soon as any series translated by us receives an official localization announcement or licensing contract by authorized local publishing companies.</li>
+                </ul>
+
+                <h2 class="text-xl font-bold text-white mt-8 mb-2 flex items-center gap-2 border-b border-white/5 pb-2">
+                    <i data-lucide="users" class="w-5 h-5 text-purple-400"></i> 4. Community Code of Conduct and Moderation
+                </h2>
+                <p>The Kokoro Scans digital ecosystem is constantly monitored. The following behaviors will lead to immediate and permanent termination from all of our channels (including IP block on the website):</p>
+                <ul class="space-y-2 pl-6 list-disc text-gray-400">
+                    <li>Hate speech, prejudice of any origin, targeted harassment, bullying, sexual harassment, or exposing private data (doxxing) of readers or staff members.</li>
+                    <li>Rude, aggressive behavior or insults directed at the team regarding release schedules. We work during our limited free time.</li>
+                    <li>Sharing malicious links or unsafe platforms within our server chats, as well as leaking spoilers before the original official Japanese publishers release the material.</li>
+                </ul>
+
+                <!-- Support the author alert -->
+                <div class="bg-blue-500/10 border border-blue-500/20 rounded-xl p-5 my-6 flex gap-4 items-start">
+                    <i data-lucide="heart-handshake" class="w-6 h-6 text-blue-400 shrink-0 mt-0.5"></i>
+                    <div>
+                        <h3 class="font-semibold text-white text-sm mb-1">Legitimately Support the Authors</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Our mission is purely fan-driven. We strongly urge you to support the industry whenever possible by buying physical or digital licensed manga volumes and tracking releases via official platforms (such as MANGA Plus, Shonen Jump, BookWalker, etc).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+        
+        // Garante que novos ícones gerados pela reatividade do Alpine mantenham a renderização
+        document.addEventListener('alpine:init', () => {
+            Alpine.effect(() => {
+                lucide.createIcons();
+            });
+        });
+    </script>
+</body>
+
+<!-- Mirrored from /politica by HTTrack Website Copier/3.x [XR&CO], Mon, 07 Dec 2026 20:59:43 GMT -->
+</html>

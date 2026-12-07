@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<!-- Mirrored from /faq by HTTrack Website Copier/3.x [XR&CO], Mon, 07 Dec 2026 20:59:43 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perguntas Frequentes - Kokoro Scans</title>
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Alpine.js para a reatividade das perguntas -->
+    <script defer src="assets/alpine.min.js"></script>
+</head>
+<body class="bg-[#07090e] text-gray-300 antialiased font-sans min-h-screen flex flex-col justify-between" x-data="{ activeFaq: null }">
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8 relative z-10 w-full">
+        <!-- Botão Voltar -->
+        <a href="index.html" class="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors mb-8 group">
+            <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i> Voltar para o Início
+        </a>
+
+        <!-- Cabeçalho -->
+        <div class="space-y-4 mb-12 border-b border-white/5 pb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-400">Ajuda & Suporte</span>
+            <h1 class="text-3xl sm:text-4xl font-black bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent uppercase tracking-wider">Perguntas Frequentes (FAQ)</h1>
+            <p class="text-gray-500 text-sm">Última atualização: Julho de 2026</p>
+        </div>
+
+        <!-- Lista de FAQ (Accordion) -->
+        <div class="space-y-4">
+            
+            <!-- Item 1 -->
+            <div class="border border-white/5 rounded-xl overflow-hidden bg-white/[0.02]">
+                <button @click="activeFaq = (activeFaq === 1 ? null : 1)" class="w-full p-5 text-left font-semibold text-white flex justify-between items-center hover:bg-white/[0.02] transition-colors focus:outline-none">
+                    <span>Com qual frequência os capítulos são lançados?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-300" :class="activeFaq === 1 ? 'rotate-180' : ''"></i>
+                </button>
+                <div x-show="activeFaq === 1" x-collapse class="px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                    Como somos um grupo movido inteiramente por voluntários e fãs, não temos um cronograma estrito e imutável. Os lançamentos dependem da disponibilidade de tempo da equipe e da saída dos capítulos brutos (raws) oficiais.
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="border border-white/5 rounded-xl overflow-hidden bg-white/[0.02]">
+                <button @click="activeFaq = (activeFaq === 2 ? null : 2)" class="w-full p-5 text-left font-semibold text-white flex justify-between items-center hover:bg-white/[0.02] transition-colors focus:outline-none">
+                    <span>Onde posso ler oficialmente os projetos de vocês?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-300" :class="activeFaq === 2 ? 'rotate-180' : ''"></i>
+                </button>
+                <div x-show="activeFaq === 2" x-collapse class="px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                    Nossas traduções oficiais e completas são postadas diretamente no <a href="https://mangadex.org/group/29c3077c-7a2c-4feb-bcf4-e02d65dfefd4/kokoroscans?tab=informacoes" target="_blank" class="text-blue-400 hover:underline font-medium">MangaDex</a> e na <a href="https://sakuramangas.org/scans/kokoroscans/" target="_blank" class="text-pink-400 hover:underline font-medium">Sakura Mangás</a>. Evite ler em agregadores paralelos não autorizados que lucram com anúncios em cima do nosso trabalho voluntário.
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="border border-white/5 rounded-xl overflow-hidden bg-white/[0.02]">
+                <button @click="activeFaq = (activeFaq === 3 ? null : 3)" class="w-full p-5 text-left font-semibold text-white flex justify-between items-center hover:bg-white/[0.02] transition-colors focus:outline-none">
+                    <span>Posso fazer parte da equipe da Kokoro Scans?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-300" :class="activeFaq === 3 ? 'rotate-180' : ''"></i>
+                </button>
+                <div x-show="activeFaq === 3" x-collapse class="px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                    Sim! Estamos sempre precisando de ajuda para funções como Tradutor, Revisor, Cleaner, Redrawer e Typesetter. Mesmo que você não saiba como fazer, nós ensinamos. Dê uma olhada na seção de Recrutamento no site ou entre no nosso Discord.
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="border border-white/5 rounded-xl overflow-hidden bg-white/[0.02]">
+                <button @click="activeFaq = (activeFaq === 4 ? null : 4)" class="w-full p-5 text-left font-semibold text-white flex justify-between items-center hover:bg-white/[0.02] transition-colors focus:outline-none">
+                    <span>Como faço para sugerir uma obra para tradução?</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-300" :class="activeFaq === 4 ? 'rotate-180' : ''"></i>
+                </button>
+                <div x-show="activeFaq === 4" x-collapse class="px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                    Você pode enviar sugestões de mangás no canal apropriado em nossa comunidade do Discord. A equipe analisa a viabilidade, disponibilidade de raws em boa qualidade e interesse geral antes de pegar um novo projeto.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Card Adicional de Dúvidas -->
+        <div class="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 my-8 flex gap-3 items-start text-sm">
+            <i data-lucide="help-circle" class="w-5 h-5 text-blue-400 shrink-0 mt-0.5"></i>
+            <div>
+                <h3 class="font-semibold text-white text-sm mb-1">Ainda tem alguma pergunta?</h3>
+                <p class="text-xs text-gray-400">Caso sua dúvida não esteja listada aqui, sinta-se à vontade para perguntar à nossa moderação diretamente no chat do nosso Discord oficial.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            // Garante a renderização dos ícones após o Alpine montar o colapso
+            lucide.createIcons();
+        });
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+<!-- Mirrored from /faq by HTTrack Website Copier/3.x [XR&CO], Mon, 07 Dec 2026 20:59:43 GMT -->
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "nome": "Shinji",
+    "cargo": "Fundador, Administrador, Moderador & Tradutor",
+    "avatar": "https://i.8upload.com/image/df59579e49961700/icon.jpg",
+    "funcoes": [
+      "Tradução",
+      "Cleaner",
+      "Typesetter",
+      "Administração",
+      "Desenvolvimento do Site"
+    ]
+  },
+  {
+    "nome": "SwɇetMercy",
+    "cargo": "Revisor",
+    "avatar": "https://i.8upload.com/image/f4aed11df9ebb8f2/7fe092bf7614dbe74e11b324f1879d30.jpg",
+    "funcoes": [
+      "Revisão",
+      "Quality Check"
+    ]
+  },
+  {
+    "nome": "CJrDooM",
+    "cargo": "Cleaner",
+    "avatar": "https://i.8upload.com/image/99b379d28d85b38b/avatar2.png",
+    "funcoes": [
+      "Cleaner"
+    ]
+  },
+  {
+    "nome": "レッサ",
+    "cargo": "Tradutor",
+    "avatar": "https://i.8upload.com/image/0dc8fe0151f80957/1a51d7e874f414a10b26ad6d9669ca7b.webp",
+    "funcoes": [
+      "Tradutor"
+    ]
+  },
+  {
+    "nome": "Joseph",
+    "cargo": "Tradutor",
+    "avatar": "https://i.8upload.com/image/53fab6e9e73df2a3/download.jpg",
+    "funcoes": [
+      "Tradutor"
+    ]
+  }
+]

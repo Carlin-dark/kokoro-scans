@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "titulo": "Kanojo o Dere Saseru Houhou o, Shourai Kekkon Suru Ore dake ga Shitteiru",
+    "slug": "kanojo-o-dere-saseru",
+    "status": "Ativo",
+    "sinopse": "Um homem retorna quinze anos ao passado e reencontra Yuki, sua futura esposa, decidindo ajudá-la a viver uma juventude diferente.",
+    "generos": [
+      "Comédia",
+      "Drama",
+      "Romance",
+      "Fatia da Vida"
+    ],
+    "capitulos": 2,
+    "ultima_atualizacao": "12/07/2026",
+    "foto_url": "https://i.8upload.com/image/baab4fc1641f25c5/mang.jpg",
+    "mangadex_url": "https://mangadex.org/title/2d63ef8c-eae6-44b4-a300-595b7de11516"
+  },
+  {
+    "id": 2,
+    "titulo": "Shiga wa Mitame de Sonshiteru",
+    "slug": "shiga-wa-mitame",
+    "status": "Finalizado",
+    "sinopse": "Shiga, uma estudante universitária de idade desconhecida, começa a trabalhar meio período em um supermercado.",
+    "generos": [
+      "Comédia",
+      "Fatia da Vida"
+    ],
+    "capitulos": 2,
+    "ultima_atualizacao": "13/07/2026",
+    "foto_url": "https://i.8upload.com/image/f2c18834d1a20c1a/m.jpg",
+    "mangadex_url": "https://mangadex.org/title/58362121-24ef-473e-a5c1-3ce6969d2b3a",
+    "sakura_url": "https://sakuramangas.org/obras/shiga-wa-mitame-de-sonshiteru/"
+  },
+  {
+    "id": 5,
+    "titulo": "Koke kara Hajimaru Isekai Life",
+    "slug": "koke-kara-hajimaru-isekai-life",
+    "status": "Ativo",
+    "sinopse": "Hikaru, que morreu com apenas 20 anos de idade, recebeu a reencarnação em outro mundo pela misericórdia de uma deusa. Mas devido a um erro, ele não renasceu como humano — ele se tornou musgo!",
+    "generos": [
+      "Aventura",
+      "Comédia",
+      "Drama",
+      "Fantasia",
+      "Fatia da Vida"
+    ],
+    "capitulos": 15,
+    "ultima_atualizacao": "20/08/2026",
+    "foto_url": "https://i.8upload.com/image/edbeef58cb9a0c24/077b8293-be1d-41c3-a552-1e1e6bdf7e61-jpg-512.jpg",
+    "mangadex_url": "https://mangadex.org/title/23104da0-90da-428f-94d3-27526889afb2",
+    "sakura_url": "https://sakuramangas.org/obras/koke-kara-hajimaru-isekai-life/"
+  },
+  {
+    "id": 6,
+    "titulo": "Jukai",
+    "slug": "jukai",
+    "status": "Ativo",
+    "sinopse": "O Templo Kuyou é um lugar onde todos os tipos de objetos amaldiçoados são trazidos. Um dia, o sacerdote chefe de um templo vizinho arriscou sua vida para entregar um livro chamado \"Registro do Estranho\" Mas o que acontece quando esse livro é aberto...!?",
+    "generos": [
+      "Horror",
+      "Mistério",
+      "Psicológico",
+      "Tragédia"
+    ],
+    "capitulos": 10,
+    "ultima_atualizacao": "20/08/2026",
+    "foto_url": "https://i.8upload.com/image/1edfc364591e8b45/39ef2a1f-da42-4467-a59b-1dfdda8e531b-jpg-512.jpg",
+    "mangadex_url": "https://mangadex.org/title/3288fb04-f66f-4fb0-b23a-0461321bfff9",
+    "sakura_url": "https://sakuramangas.org/obras/jukai/"
+  }
+]
