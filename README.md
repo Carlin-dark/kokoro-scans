@@ -16,9 +16,16 @@ Comunidade independente de tradução de mangás para o português brasileiro.
 
 </div>
 
+---
+
 ## 🌸 Sobre a Kokoro
 
 A **Kokoro Scans** é uma comunidade de fãs dedicada à tradução e revisão de mangás em português brasileiro. Nosso objetivo é aproximar leitores de novas histórias por meio de projetos realizados em colaboração.
+
+Este repositório contém o código do site institucional da comunidade, com catálogo de projetos, informações sobre a equipe e canais de contato.
+
+> [!NOTE]
+> Esta versão foi reconstruída a partir dos arquivos públicos do site. Ela não contém capítulos de mangás nem um backend privado recuperado.
 
 ## ✨ Recursos do site
 
@@ -43,6 +50,57 @@ A **Kokoro Scans** é uma comunidade de fãs dedicada à tradução e revisão d
 ![Vercel](https://img.shields.io/badge/Vercel-111111?style=for-the-badge&logo=vercel&logoColor=white)
 
 </div>
+
+## 📁 Estrutura do projeto
+
+```text
+kokoro-scans/
+├── assets/            # Imagens e Alpine.js
+├── mangas/            # Páginas individuais dos projetos
+├── index.html         # Página principal
+├── mangas.json        # Catálogo de projetos
+├── equipe.json        # Informações da equipe
+├── faq.html           # Perguntas frequentes
+├── dmca.html          # Informações de DMCA
+├── politica.html      # Política de uso
+├── parcerias.html     # Parcerias
+├── vercel.json        # Configuração de hospedagem
+└── README.md          # Documentação
+```
+
+## 🚀 Executando localmente
+
+Extraia o projeto ou clone seu repositório. Abra um terminal na pasta que contém `index.html` e execute:
+
+```bash
+python -m http.server 8000
+```
+
+No Windows, também é possível usar `py -m http.server 8000`.
+
+Acesse **[localhost:8000](http://localhost:8000)** no navegador.
+
+> [!TIP]
+> Use um servidor HTTP local em vez de abrir o HTML diretamente: o catálogo e a equipe são carregados de arquivos JSON. Algumas imagens e bibliotecas externas dependem de internet.
+
+### Publicação na Vercel
+
+1. Envie os arquivos para um repositório GitHub.
+2. Importe o repositório na Vercel.
+3. Escolha o preset **Other** e mantenha a raiz do projeto como diretório de publicação.
+4. Não configure comando de build: o projeto é estático.
+5. Faça o deploy e verifique o catálogo, imagens e links.
+
+### Manutenção
+
+| Arquivo | O que editar |
+| --- | --- |
+| `mangas.json` | Projetos, capítulos e status das traduções. |
+| `equipe.json` | Nomes, avatares e funções dos membros. |
+| `index.html` | Layout e informações da página inicial. |
+| `mangas/` | Páginas individuais do catálogo. |
+
+Ao adicionar um projeto, mantenha seu identificador `slug` consistente com a página correspondente.
 
 ## 🤝 Faça parte da equipe
 

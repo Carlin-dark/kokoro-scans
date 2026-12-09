@@ -340,7 +340,7 @@
                     <div class="glass-card p-8 rounded-2xl w-full border border-purple-500/20 shadow-xl relative overflow-hidden">
                         <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl"></div>
                         <div class="flex flex-col sm:flex-row items-center gap-6">
-                            <img :src="membro.avatar" :alt="membro.nome" class="w-24 h-24 rounded-2xl object-cover border-2 border-purple-500/40 shadow-md">
+                            <img :src="membro.avatar || 'https://cdn3.emoji.gg/emojis/72024-discord.gif'" @error="$el.src = 'https://cdn3.emoji.gg/emojis/72024-discord.gif'" :alt="membro.nome" class="w-24 h-24 rounded-2xl object-cover border-2 border-purple-500/40 shadow-md">
                             <div class="text-center sm:text-left space-y-1">
                                 <h3 class="text-2xl font-bold text-white" x-text="membro.nome"></h3>
                                 <p class="text-sm font-semibold text-purple-400 uppercase tracking-widest" x-text="membro.cargo"></p>
