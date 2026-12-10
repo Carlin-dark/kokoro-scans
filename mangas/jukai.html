@@ -16,6 +16,8 @@
     <meta property="og:image" content="https://i.8upload.com/image/1edfc364591e8b45/39ef2a1f-da42-4467-a59b-1dfdda8e531b-jpg-512.jpg">
     <meta property="og:image:secure_url" content="https://i.8upload.com/image/1edfc364591e8b45/39ef2a1f-da42-4467-a59b-1dfdda8e531b-jpg-512.jpg">
     <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="728">
     <meta property="og:image:alt" content="Capa do mangá Jukai">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Jukai | Kokoro Scans">
@@ -37,41 +39,81 @@
     <link rel="stylesheet" href="manga.css">
 </head>
 <body>
-    <header class="site-header">
-        <nav class="header-inner" aria-label="Navegação principal">
-            <a class="brand" href="../index.html" aria-label="Kokoro Scans - início">心 <span>KOKORO SCANS</span></a>
-            <a class="back-link" href="../index.html#projetos">← Voltar aos projetos</a>
-        </nav>
-    </header>
-    <main class="page">
-        <p class="breadcrumb"><a href="../index.html">Início</a> / <a href="../index.html#projetos">Projetos</a> / Jukai</p>
-        <article class="manga-card">
-            <div class="cover-wrap">
-                <img class="cover" src="https://i.8upload.com/image/1edfc364591e8b45/39ef2a1f-da42-4467-a59b-1dfdda8e531b-jpg-512.jpg" alt="Capa de Jukai" fetchpriority="high">
+    <main class="manga-page">
+        <article class="series-card">
+            <div class="cover-column">
+                <div class="cover-frame">
+                    <img class="series-cover" src="https://i.8upload.com/image/1edfc364591e8b45/39ef2a1f-da42-4467-a59b-1dfdda8e531b-jpg-512.jpg" alt="Capa de Jukai" fetchpriority="high">
+                    <span class="media-badge">Mangá</span>
+                </div>
+                <a class="read-button" href="https://mangadex.org/title/3288fb04-f66f-4fb0-b23a-0461321bfff9" target="_blank" rel="noopener noreferrer">
+                    Abrir no MangaDex
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+                </a>
+                <a class="secondary-link" href="https://sakuramangas.org/obras/jukai/" target="_blank" rel="noopener noreferrer">Também disponível na Sakura Mangás ↗</a>
+                <button class="share-button" type="button" data-share>
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg>
+                    Compartilhar
+                </button>
             </div>
-            <div class="manga-info">
-                <p class="eyebrow">Projeto Kokoro Scans</p>
-                <h1>Jukai</h1>
-                <div class="status-row" aria-label="Informações do projeto">
-                    <span class="status">Em andamento</span>
-                    <span class="meta-chip">10 capítulos</span>
-                    <span class="meta-chip">Atualizado em 20/08/2026</span>
+            <div class="series-info">
+                <p class="project-label">Projeto Kokoro Scans</p>
+                <h1 class="series-title">Jukai</h1>
+                <div class="metadata-row" aria-label="Informações do projeto">
+                    <span class="metadata-badge is-active">Em andamento</span>
+                    <span class="metadata-badge">10 capítulos</span>
+                    <span class="metadata-badge">Atualizado em 20/08/2026</span>
                 </div>
-                <p class="synopsis">O Templo Kuyou é um lugar onde todos os tipos de objetos amaldiçoados são trazidos. Um dia, o sacerdote chefe de um templo vizinho arriscou sua vida para entregar um livro chamado “Registro do Estranho”. Mas o que acontece quando esse livro é aberto...!?</p>
-                <h2 class="section-label">Gêneros</h2>
-                <div class="genres">
-                    <span class="genre">Horror</span>
-                    <span class="genre">Mistério</span>
-                    <span class="genre">Psicológico</span>
-                    <span class="genre">Tragédia</span>
+                <div class="synopsis-content" id="synopsis-content" data-synopsis>
+                    <p>O Templo Kuyou é um lugar onde todos os tipos de objetos amaldiçoados são trazidos. Um dia, o sacerdote chefe de um templo vizinho arriscou sua vida para entregar um livro chamado “Registro do Estranho”. Mas o que acontece quando esse livro é aberto...!?</p>
                 </div>
-                <div class="actions">
-                    <a class="button" href="https://mangadex.org/title/3288fb04-f66f-4fb0-b23a-0461321bfff9" target="_blank" rel="noopener noreferrer">Ver no MangaDex ↗</a>
-                    <a class="button button-secondary" href="https://sakuramangas.org/obras/jukai/" target="_blank" rel="noopener noreferrer">Sakura Mangás ↗</a>
+                <button class="synopsis-toggle" type="button" data-synopsis-toggle aria-controls="synopsis-content" aria-expanded="false">
+                    <span data-toggle-label>Ler sinopse completa</span>
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <hr class="info-divider">
+                <div class="details-grid">
+                    <section>
+                        <h2 class="section-heading">Gêneros</h2>
+                        <div class="genre-list">
+                            <span class="genre-tag">Horror</span>
+                            <span class="genre-tag">Mistério</span>
+                            <span class="genre-tag">Psicológico</span>
+                            <span class="genre-tag">Tragédia</span>
+                        </div>
+                    </section>
+                    <section>
+                        <h2 class="section-heading">Equipe da scan</h2>
+                        <div class="team-credit">Kokoro Scans<small>Tradução e publicação em português (BR)</small></div>
+                    </section>
                 </div>
             </div>
         </article>
+        <section class="chapter-card" aria-labelledby="chapters-heading">
+            <div class="chapter-header">
+                <h2 class="chapter-title" id="chapters-heading">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                    Capítulos lançados
+                </h2>
+                <span class="chapter-total">Total: 10</span>
+            </div>
+            <div class="chapter-list" data-chapter-list>
+                <!-- Preencha data-chapter-url com a URL direta do capítulo. -->
+                <div data-chapter-number="01" data-chapter-url=""></div>
+                <div data-chapter-number="02" data-chapter-url=""></div>
+                <div data-chapter-number="03" data-chapter-url=""></div>
+                <div data-chapter-number="04" data-chapter-url=""></div>
+                <div data-chapter-number="05" data-chapter-url=""></div>
+                <div data-chapter-number="06" data-chapter-url=""></div>
+                <div data-chapter-number="07" data-chapter-url=""></div>
+                <div data-chapter-number="08" data-chapter-url=""></div>
+                <div data-chapter-number="09" data-chapter-url=""></div>
+                <div data-chapter-number="10" data-chapter-url=""></div>
+            </div>
+        </section>
     </main>
-    <footer class="site-footer">心 · Kokoro Scans — histórias que atravessam idiomas.</footer>
+    <footer class="page-footer">© 2026 Kokoro Scans. Todos os direitos reservados aos respectivos autores.</footer>
+    <div class="share-toast" data-toast role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="manga-page.js" defer></script>
 </body>
 </html>
