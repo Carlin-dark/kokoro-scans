@@ -7,14 +7,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Política de Uso Avançada / Terms of Service - Kokoro Scans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } };
+    </script>
     <!-- Alpine.js para Alternância Dinâmica de Idioma -->
     <script defer src="assets/alpine.min.js"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-[#07090e] text-gray-300 antialiased font-sans min-h-screen flex flex-col justify-between relative overflow-x-hidden" x-data="{ lang: 'pt' }">
+<body class="bg-[#0b0e14] text-gray-300 antialiased font-sans min-h-screen flex flex-col justify-between relative overflow-x-hidden" x-data="{ lang: 'pt' }">
+
+    <header class="sticky top-0 z-50 bg-[#0b0e14]/80 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="h-16 flex items-center justify-between">
+                <a href="index.html#home" class="flex items-center gap-2.5 group" aria-label="Kokoro Scans - início">
+                    <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">K</span>
+                    <span class="font-bold text-lg tracking-tight text-white">Kokoro <span class="text-blue-500">Scans</span></span>
+                </a>
+                <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+                    <a href="index.html#home" class="hover:text-white transition-colors">Início</a>
+                    <a href="index.html#projetos" class="hover:text-white transition-colors">Projetos</a>
+                    <a href="index.html#recrutamento" class="hover:text-white transition-colors">Recrutamento</a>
+                </nav>
+                <a href="https://discord.gg/xTHuFMCSbt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#5865F2]/10 hover:bg-[#5865F2]/20 text-[#8b95ff] border border-[#5865F2]/20 text-sm font-medium transition-all">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    <span>Discord</span>
+                </a>
+            </div>
+            <nav aria-label="Navegação móvel" class="md:hidden flex items-center justify-center gap-6 border-t border-slate-800/70 py-2 text-xs font-medium text-slate-400">
+                <a href="index.html#home" class="hover:text-white transition-colors">Início</a>
+                <a href="index.html#projetos" class="hover:text-white transition-colors">Projetos</a>
+                <a href="index.html#recrutamento" class="hover:text-white transition-colors">Recrutamento</a>
+            </nav>
+        </div>
+    </header>
 
     <!-- Gradientes de Fundo Estilizados (Estilo Padrão do Site) -->
     <div class="fixed inset-0 pointer-events-none z-0">
@@ -26,14 +57,7 @@
     <main class="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8 relative z-10 w-full flex-grow">
         
         <!-- Barra Superior: Voltar + Seletor de Idioma -->
-        <div class="flex items-center justify-between mb-8 border-b border-white/5 pb-4">
-            <!-- Botão Voltar -->
-            <a href="index.html" class="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300 transition-colors group">
-                <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
-                <span x-show="lang === 'pt'">Voltar para o Início</span>
-                <span x-show="lang === 'en'">Back to Home</span>
-            </a>
-
+        <div class="flex items-center justify-end mb-8 border-b border-white/5 pb-4">
             <!-- Seletor de Idioma -->
             <div class="flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/10 text-xs font-semibold">
                 <button @click="lang = 'pt'" :class="lang === 'pt' ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-white'" class="px-3 py-1.5 rounded-md transition-all">
