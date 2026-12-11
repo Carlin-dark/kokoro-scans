@@ -22,6 +22,8 @@ module.exports = async (req, res) => {
     const bytes = Buffer.from(await imageResponse.arrayBuffer());
     if (bytes.length > 3000000) throw new Error('Imagem muito grande');
     res.setHeader('Content-Type', type);
+    res.setHeader('Content-Length', String(bytes.length));
+    res.setHeader('Content-Disposition', 'inline; filename="capa.jpg"');
     res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
     return res.status(200).send(bytes);
   } catch (_) {

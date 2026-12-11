@@ -20,9 +20,9 @@ module.exports = async (req, res) => {
 
   const title = manga?.titulo || project.titulo;
   const description = brief(manga?.sinopse || project.sinopse);
-  const image = `${SITE}/api/capa-compartilhar?slug=${encodeURIComponent(slug)}`;
+  const image = `${SITE}/api/capa-compartilhar?slug=${encodeURIComponent(slug)}&v=3`;
   const page = SITE + project.pagina.replace(/\.html$/, '');
-  const share = `${SITE}/api/compartilhar?slug=${encodeURIComponent(slug)}&v=2`;
+  const share = `${SITE}/api/compartilhar?slug=${encodeURIComponent(slug)}&v=3`;
   const tags = [
     `<title>${escapeHtml(title)} | Kokoro Scans</title>`,
     `<meta name="description" content="${escapeHtml(description)}">`,
@@ -38,6 +38,7 @@ module.exports = async (req, res) => {
   if (image) tags.push(
     `<meta property="og:image" content="${escapeHtml(image)}">`,
     `<meta property="og:image:secure_url" content="${escapeHtml(image)}">`,
+    `<meta property="og:image:type" content="image/jpeg">`,
     `<meta property="og:image:alt" content="${escapeHtml(`Capa de ${title}`)}">`,
     `<meta name="twitter:image" content="${escapeHtml(image)}">`
   );
