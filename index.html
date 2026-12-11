@@ -244,6 +244,31 @@
         </div>
     </section>
 
+    <!-- Últimos lançamentos -->
+    <section class="py-12 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="lancamentos-heading">
+        <h2 id="lancamentos-heading" class="text-3xl sm:text-4xl font-bold tracking-tight mb-8">Últimos <span class="text-blue-400">Lançamentos</span></h2>
+        <p x-show="releasesLoading" class="text-gray-400">Carregando lançamentos...</p>
+        <p x-show="releasesError" x-text="releasesError" class="text-gray-400"></p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <template x-for="release in releases" :key="release.id">
+                <article class="glass-card rounded-2xl overflow-hidden flex gap-4 p-4">
+                    <a :href="getInternalUrl(release.manga)" class="w-24 shrink-0 aspect-[2/3] bg-gray-900 rounded-xl overflow-hidden">
+                        <img x-show="release.manga.capa" :src="release.manga.capa" :alt="'Capa de ' + release.manga.titulo" loading="lazy" class="w-full h-full object-cover">
+                        <span x-show="!release.manga.capa" class="text-xs text-gray-500 block p-2">Capa indisponível</span>
+                    </a>
+                    <div class="min-w-0 flex flex-col gap-2">
+                        <a :href="getInternalUrl(release.manga)" class="font-bold text-white hover:text-blue-400" x-text="release.manga.titulo"></a>
+                        <p class="text-sm text-gray-300" x-text="chapterLabel(release)"></p>
+                        <p x-show="release.titulo" class="text-xs text-gray-400" x-text="release.titulo"></p>
+                        <time class="text-xs text-gray-500" x-text="release.data"></time>
+                        <a :href="release.url" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-400 hover:text-blue-300">Ler no MangaDex ↗</a>
+                    </div>
+                </article>
+            </template>
+        </div>
+        <p class="text-xs text-gray-500 mt-6">Dados e capas: <a href="https://mangadex.org" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">MangaDex</a>.</p>
+    </section>
+
     <!-- Projetos / Catálogo -->
     <section id="projetos" class="py-20 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
@@ -269,7 +294,11 @@
                 <select x-model="selectedStatus" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-sm focus:outline-none focus:border-blue-500 transition-colors text-gray-300">
                     <option value="" class="bg-[#0b0d12]">Todos os Status</option>
                     <option value="Ativo" class="bg-[#0b0d12]">Ativo</option>
-                    <option value="Finalizado" class="bg-[#0b0d12]">Finalizado</option>
+                    <option value="Pausado" class="bg-[#0b0d12]">Pausado</option>
+                    <option value="Concluído" class="bg-[#0b0d12]">Concluído</option>
+                    <option value="Abandonado" class="bg-[#0b0d12]">Abandonado</option>
+                    <option value="Em breve" class="bg-[#0b0d12]">Em breve</option>
+                    <option value="Não definido" class="bg-[#0b0d12]">Não definido</option>
                 </select>
             </div>
         </div>
@@ -280,7 +309,8 @@
                 <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-full group">
                     <!-- Link interno na imagem da Capa -->
                     <a :href="getInternalUrl(manga)" class="relative aspect-[16/10] overflow-hidden bg-gray-900 block">
-                        <img :src="manga.foto_url" :alt="manga.titulo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img x-show="manga.capa" :src="manga.capa" :alt="'Capa de ' + manga.titulo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span x-show="!manga.capa" class="absolute inset-0 flex items-center justify-center text-sm text-gray-500">Capa indisponível</span>
                         <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold shadow-lg"
                               :class="manga.status === 'Ativo' ? 'bg-emerald-500 text-white border border-emerald-300 shadow-emerald-500/40' : 'bg-blue-500 text-white border border-blue-300 shadow-blue-500/40'"
                               x-text="manga.status">
@@ -292,6 +322,7 @@
                             <a :href="getInternalUrl(manga)" class="block">
                                 <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors" x-text="manga.titulo"></h3>
                             </a>
+                            <p x-show="manga.autores?.length || manga.artistas?.length" class="text-xs text-gray-500 mt-1" x-text="credits(manga)"></p>
                             <div class="flex flex-wrap gap-1.5 mt-2">
                                 <template x-for="g in manga.generos" :key="g">
                                     <span class="text-[11px] bg-white/5 text-gray-400 border border-white/5 px-2 py-0.5 rounded-md" x-text="g"></span>
@@ -301,8 +332,9 @@
                         <p class="text-gray-400 text-xs sm:text-sm line-clamp-3 flex-grow" x-text="manga.sinopse"></p>
                         <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
                             <div>Capítulos: <span class="font-semibold text-white" x-text="manga.capitulos"></span></div>
-                            <div>Atualizado: <span class="font-semibold text-white" x-text="manga.ultima_atualizacao"></span></div>
+                            <div x-show="manga.ultima_atualizacao">Atualizado: <span class="font-semibold text-white" x-text="manga.ultima_atualizacao"></span></div>
                         </div>
+                        <p x-show="manga.ultimoCapitulo" class="text-xs text-gray-400" x-text="'Último capítulo: ' + manga.ultimoCapitulo"></p>
 
                         <!-- Botões de Ação Dinâmicos -->
                         <div class="flex flex-wrap gap-2">
@@ -321,7 +353,9 @@
         </div>
 
         <!-- Empty State -->
-        <div x-show="filteredMangas().length === 0" class="text-center py-16 glass rounded-2xl">
+        <div x-show="catalogLoading" class="text-center py-16 glass rounded-2xl text-gray-400">Carregando projetos...</div>
+        <div x-show="catalogError" x-text="catalogError" class="text-center py-8 glass rounded-2xl text-gray-400"></div>
+        <div x-show="!catalogLoading && !catalogError && filteredMangas().length === 0" class="text-center py-16 glass rounded-2xl">
             <i data-lucide="layers" class="w-12 h-12 text-gray-500 mx-auto mb-4"></i>
             <p class="text-gray-400 font-medium">Nenhum mangá encontrado com os filtros selecionados.</p>
         </div>
@@ -481,60 +515,62 @@
                 mangas: [],
                 equipe: [],
                 allGenres: [],
+                releases: [],
+                catalogLoading: true,
+                releasesLoading: true,
+                catalogError: '',
+                releasesError: '',
                 
                 async initSite() {
                     try {
-                        const cacheBust = Date.now();
-                        const responseMangas = await fetch(`mangas.json?v=${cacheBust}`, { cache: 'no-store' });
-                        this.mangas = await responseMangas.json();
-                        
-                        const responseEquipe = await fetch(`equipe.json?v=${cacheBust}`, { cache: 'no-store' });
-                        this.equipe = await responseEquipe.json();
-                        
-                        const genresSet = new Set();
-                        this.mangas.forEach(m => m.generos.forEach(g => genresSet.add(g)));
-                        this.allGenres = Array.from(genresSet);
+                        const equipe = await fetch('equipe.json');
+                        if (equipe.ok) this.equipe = await equipe.json();
                     } catch (e) {
-                        console.error("Erro ao carregar arquivos JSON, usando dados fallback.", e);
+                        console.error('Erro ao carregar a equipe.', e);
                     } finally {
                         setTimeout(() => {
                             this.loading = false;
-                            lucide.createIcons();
+                            window.lucide?.createIcons();
                         }, 600);
                     }
+                    const load = async (endpoint, key, loadingKey, errorKey, cacheKey) => {
+                        try {
+                            const response = await fetch(endpoint);
+                            if (!response.ok) throw new Error('Falha ao carregar dados.');
+                            this[key] = await response.json();
+                            try { localStorage.setItem(cacheKey, JSON.stringify(this[key])); } catch (_) {}
+                        } catch (e) {
+                            try { this[key] = JSON.parse(localStorage.getItem(cacheKey) || '[]'); } catch (_) { this[key] = []; }
+                            this[errorKey] = this[key].length ? 'Dados salvos exibidos; a atualização está temporariamente indisponível.' : 'Dados temporariamente indisponíveis. Tente novamente em instantes.';
+                        } finally { this[loadingKey] = false; }
+                    };
+                    await Promise.all([
+                        load('/api/projetos', 'mangas', 'catalogLoading', 'catalogError', 'kokoro-projetos-v1'),
+                        load('/api/lancamentos', 'releases', 'releasesLoading', 'releasesError', 'kokoro-lancamentos-v1')
+                    ]);
+                    this.allGenres = [...new Set(this.mangas.flatMap(m => m.generos || []))].sort();
+                    this.$nextTick(() => window.lucide?.createIcons());
                 },
                 
                 filteredMangas() {
                     return this.mangas.filter(manga => {
-                        const matchesSearch = manga.titulo.toLowerCase().includes(this.searchQuery.toLowerCase()) || 
+                        const matchesSearch = manga.titulo.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
                                               manga.sinopse.toLowerCase().includes(this.searchQuery.toLowerCase());
-                        const matchesGenre = this.selectedGenre === '' || manga.generos.includes(this.selectedGenre);
+                        const matchesGenre = this.selectedGenre === '' || (manga.generos || []).includes(this.selectedGenre);
                         const matchesStatus = this.selectedStatus === '' || manga.status === this.selectedStatus;
                         return matchesSearch && matchesGenre && matchesStatus;
                     });
                 },
 
                 totalCapitulos() {
-                    const total = this.mangas.reduce((sum, manga) => sum + (Number.parseInt(manga.capitulos, 10) || 0), 0);
-                    return `${total}+`;
+                    return this.mangas.reduce((sum, manga) => sum + (manga.capitulos || 0), 0);
                 },
 
                 getInternalUrl(manga) {
-                    if (manga.slug) {
-                        return `mangas/${manga.slug}.html`;
-                    }
-
-                    const slug = manga.titulo
-                        .toLowerCase()
-                        .normalize('NFD')
-                        .replace(/[\u0300-\u036f]/g, '')
-                        .split(',')[0]
-                        .trim()
-                        .replace(/[^a-z0-9\s-]/g, '')
-                        .replace(/\s+/g, '-');
-
-                    return `mangas/${slug}.html`;
-                }
+                    return manga.pagina || manga.mangadex_url;
+                },
+                chapterLabel(chapter) { return chapter.numero ? `Capítulo ${chapter.numero}` : 'Capítulo especial'; },
+                credits(manga) { return [...new Set([...(manga.autores || []), ...(manga.artistas || [])])].join(' · '); }
             }
         }
     </script>

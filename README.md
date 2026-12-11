@@ -70,6 +70,44 @@ Para consultar vagas e informações de recrutamento, visite o site oficial ou e
 - [ ] Integrar o aplicativo Kokoro Mangá à comunidade.
 - [ ] Configurar relatórios de problemas com backend e Discord.
 
+## Integração com o MangaDex
+
+O catálogo e os últimos lançamentos usam exclusivamente capítulos públicos, seguros, em `pt-br`, cujo relacionamento `scanlation_group` inclui a KokoroScans (`29c3077c-7a2c-4feb-bcf4-e02d65dfefd4`). A API consulta todas as páginas do feed, deduplica capítulos por obra, volume e número, consulta metadados das obras em lotes e aponta a leitura para o MangaDex. Colaborações com o grupo são aceitas. Capítulos agendados ou indisponíveis não são mostrados.
+
+As Vercel Functions estão em `api/`: `/api/projetos`, `/api/lancamentos`, `/api/manga?id=UUID` e `/api/capitulos?manga=UUID`. O módulo `api/_mangadex.js` centraliza configuração, consultas, filtros e cache. As respostas públicas usam o cache compartilhado da CDN da Vercel por cinco minutos, com atualização em segundo plano. Metadados ficam em cache de processo por até 24 horas, e o navegador conserva a última resposta válida para falhas temporárias. O cache em memória é apenas uma otimização; o funcionamento não depende dele.
+
+### Adicionar um projeto
+
+1. Publique ao menos um capítulo seguro em português brasileiro no MangaDex com a KokoroScans entre os grupos responsáveis. O mangá passará a aparecer automaticamente no catálogo após a atualização do cache, mesmo antes de existir uma página no site. Nesse caso, o card aponta para a obra no MangaDex e mostra status `Não definido`.
+2. Copie o UUID da URL da obra no MangaDex, por exemplo `https://mangadex.org/title/UUID`.
+3. Crie manualmente `mangas/nome-do-manga.html` a partir do modelo visual de uma página existente. Mantenha `<script src="manga-page.js" defer></script>` e use `<body data-manga-slug="nome-do-manga">`. Não cadastre capítulos no HTML; deixe `<div class="chapter-list" data-chapter-list></div>`.
+4. Adicione um objeto ao `mangas.json` com `id` interno exclusivo, `mangadex_id`, `slug`, `pagina` (por exemplo `/mangas/nome-do-manga.html`), `status`, `titulo`, `sinopse` e `capa`. Campos opcionais podem conter `""`. O `slug` deve coincidir com `data-manga-slug` e o caminho de `pagina` deve existir. Assim que o arquivo e o JSON forem publicados, o card apontará para a página interna.
+5. Defina `status` manualmente como `Ativo`, `Pausado`, `Concluído`, `Abandonado` ou `Em breve`. O status da obra original é independente e vem do MangaDex.
+6. Para sinopse, escreva em `sinopse` o texto em português brasileiro. Se ficar vazio, será usada apenas `description["pt-br"]` do MangaDex. Se também não houver, o site exibirá uma mensagem de indisponibilidade. Não há tradução automática.
+
+Exemplo de configuração:
+
+```json
+{
+  "id": 8,
+  "mangadex_id": "00000000-0000-0000-0000-000000000000",
+  "slug": "nome-do-manga",
+  "pagina": "/mangas/nome-do-manga.html",
+  "status": "Ativo",
+  "titulo": "",
+  "sinopse": "",
+  "capa": ""
+}
+```
+
+`titulo` e `capa` são substituições opcionais. O campo `capa`, quando preenchido, deve ser uma URL HTTPS. Capítulos, volumes, datas, contagens e links de leitura não precisam ser mantidos no JSON. Depois da configuração inicial, capítulos novos aparecem sem editar arquivos nem fazer outro deploy, normalmente após cinco minutos de cache.
+
+### Executar e conferir
+
+Use `vercel dev` para testar as Functions localmente. Um servidor de arquivos estáticos não executa `/api/*`. Confira `/api/projetos`, `/api/lancamentos` e `/api/capitulos?manga=UUID`; depois abra a página inicial e uma página individual em um navegador. O projeto não requer banco de dados ou serviço pago.
+
+Créditos dos metadados e capas: [MangaDex](https://mangadex.org/). A leitura ocorre no site do MangaDex; este projeto não baixa nem hospeda páginas dos capítulos.
+
 ## ⚖️ Aviso legal
 
 Os direitos das obras pertencem aos respectivos autores e titulares. Este repositório contém o site institucional, não os arquivos dos capítulos. Consulte as páginas de [DMCA](dmca.html) e [política de uso](politica.html) para mais informações.
