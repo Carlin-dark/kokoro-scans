@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://kokoro-scans-jade.vercel.app/sitemap.xml
