@@ -314,7 +314,7 @@
                         <!-- Acesso à página individual do projeto -->
                         <div class="flex flex-wrap gap-2">
                             <a :href="getInternalUrl(manga)" class="flex-1 py-2.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 border border-indigo-500/30 hover:border-indigo-500 text-indigo-300 hover:text-white font-medium text-xs text-center transition-all flex items-center justify-center gap-1.5">
-                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i> <span x-text="manga.pagina ? 'Abrir projeto' : 'Abrir no MangaDex'"></span>
+                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Abrir projeto
                             </a>
                         </div>
                     </div>
@@ -511,7 +511,7 @@
                             this[errorKey] = this[key].length ? 'Dados salvos exibidos; a atualização está temporariamente indisponível.' : 'Dados temporariamente indisponíveis. Tente novamente em instantes.';
                         } finally { this[loadingKey] = false; }
                     };
-                    await load('/api/projetos', 'mangas', 'catalogLoading', 'catalogError', 'kokoro-projetos-v2');
+                    await load('/api/projetos', 'mangas', 'catalogLoading', 'catalogError', 'kokoro-projetos-v3');
                     this.allGenres = [...new Set(this.mangas.flatMap(m => m.generos || []))].sort();
                     this.$nextTick(() => window.lucide?.createIcons());
                 },
@@ -531,7 +531,7 @@
                 },
 
                 getInternalUrl(manga) {
-                    return manga.pagina ? manga.pagina.replace(/\.html$/, '') : manga.mangadex_url;
+                    return manga.pagina.replace(/\.html$/, '');
                 },
                 credits(manga) { return [...new Set([...(manga.autores || []), ...(manga.artistas || [])])].join(' · '); }
             }

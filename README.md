@@ -78,7 +78,7 @@ As Vercel Functions estão em `api/`: `/api/projetos`, `/api/lancamentos`, `/api
 
 ### Adicionar um projeto
 
-1. Publique ao menos um capítulo seguro em português brasileiro no MangaDex com a KokoroScans entre os grupos responsáveis. O mangá passará a aparecer automaticamente no catálogo após a atualização do cache, mesmo antes de existir uma página no site. Nesse caso, o card aponta para a obra no MangaDex e mostra status `Não definido`.
+1. Publique ao menos um capítulo seguro em português brasileiro no MangaDex com a KokoroScans entre os grupos responsáveis. A obra só entra no catálogo depois que uma página HTML individual for criada e cadastrada no JSON.
 2. Copie o UUID da URL da obra no MangaDex, por exemplo `https://mangadex.org/title/UUID`.
 3. Crie manualmente `mangas/nome-do-manga.html` a partir do modelo visual de uma página existente. Mantenha `<script src="manga-page.js" defer></script>` e use `<body data-manga-slug="nome-do-manga">`. Não cadastre capítulos no HTML; deixe `<div class="chapter-list" data-chapter-list></div>`.
 4. Adicione um objeto ao `mangas.json` com `id` interno exclusivo, `mangadex_id`, `slug`, `pagina` (por exemplo `/mangas/nome-do-manga.html`), `status`, `titulo`, `sinopse` e `capa`. Campos opcionais podem conter `""`. O `slug` deve coincidir com `data-manga-slug` e o caminho de `pagina` deve existir. Assim que o arquivo e o JSON forem publicados, imagem, título e botão do card apontarão para a página interna, com URL limpa `/mangas/nome-do-manga`.
