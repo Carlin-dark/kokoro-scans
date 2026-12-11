@@ -880,14 +880,14 @@ h1 {
 
 .manga-header::before {
     background: url("../assets/images/image/82269e9ba960ed22/0c88b5633fac9e0d7afbcac01cc8f5db.jpg") center 48% / cover no-repeat;
-    filter: grayscale(1) blur(3px);
+    filter: blur(3px);
     transform: scale(1.04);
     opacity: var(--banner-opacity);
     transition: opacity 90ms linear;
 }
 
 .manga-header::after {
-    background: linear-gradient(90deg, rgba(24, 22, 17, 0.78), rgba(51, 43, 29, 0.44) 55%, rgba(20, 20, 22, 0.72));
+    background: linear-gradient(90deg, rgba(20, 20, 22, 0.62), rgba(20, 20, 22, 0.24) 55%, rgba(20, 20, 22, 0.48));
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
 }

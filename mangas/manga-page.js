@@ -91,6 +91,10 @@
   }
   function renderChapters(chapters) {
     if (!list) return;
+    const fallbackUrl = document.body.dataset.fallbackChapter;
+    if (/^https:\/\/mangadex\.org\/chapter\/[0-9a-f-]{36}$/i.test(fallbackUrl || '') && !chapters.some(chapter => chapter.url === fallbackUrl)) {
+      chapters = [...chapters, { numero: '0', titulo: '', url: fallbackUrl }];
+    }
     list.replaceChildren();
     if (total) total.textContent = `Total: ${chapters.length}`;
     if (!chapters.length) { message('Nenhum capítulo publicado pela equipe até agora.'); return; }
@@ -106,7 +110,6 @@
   }
   async function init() {
     message('Carregando informações e capítulos...');
-    if (list) list.replaceChildren();
     try {
       const response = await fetch('/mangas.json');
       if (!response.ok) throw new Error('Configuração indisponível');
@@ -120,6 +123,7 @@
       ]);
       if (mangaResult.status === 'fulfilled') renderManga(mangaResult.value);
       if (chapterResult.status === 'fulfilled') renderChapters(chapterResult.value);
+      else if (document.body.dataset.fallbackChapter) renderChapters([]);
       if (mangaResult.status === 'rejected' || chapterResult.status === 'rejected') message('Informações temporariamente indisponíveis. Tente novamente em instantes.');
       else if (chapterResult.value.length) message('');
     } catch (e) { message('Não foi possível carregar as informações. Tente novamente em instantes.'); }
