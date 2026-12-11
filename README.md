@@ -8,7 +8,7 @@
 
 Comunidade independente de tradução de mangás para o português brasileiro.
 
-[![Site oficial](https://img.shields.io/badge/Site_oficial-Kokoro_Scans-6366F1?style=for-the-badge&logo=vercel&logoColor=white)](https://kokoroscans.vercel.app/)
+[![Site oficial](https://img.shields.io/badge/Site_oficial-Kokoro_Scans-6366F1?style=for-the-badge&logo=vercel&logoColor=white)](https://kokoro-scans-jade.vercel.app/)
 [![Discord](https://img.shields.io/badge/Discord-Comunidade-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/xTHuFMCSbt)
 ![Idioma](https://img.shields.io/badge/Idioma-PT--BR-2563EB?style=for-the-badge)
 
@@ -72,16 +72,16 @@ Para consultar vagas e informações de recrutamento, visite o site oficial ou e
 
 ## Integração com o MangaDex
 
-O catálogo e os últimos lançamentos usam exclusivamente capítulos públicos, seguros, em `pt-br`, cujo relacionamento `scanlation_group` inclui a KokoroScans (`29c3077c-7a2c-4feb-bcf4-e02d65dfefd4`). A API consulta todas as páginas do feed, deduplica capítulos por obra, volume e número, consulta metadados das obras em lotes e aponta a leitura para o MangaDex. Colaborações com o grupo são aceitas. Capítulos agendados ou indisponíveis não são mostrados.
+O catálogo usa exclusivamente capítulos públicos, seguros, em `pt-br`, cujo relacionamento `scanlation_group` inclui a KokoroScans (`29c3077c-7a2c-4feb-bcf4-e02d65dfefd4`). A API consulta todas as páginas do feed, deduplica capítulos por obra, volume e número e consulta metadados das obras em lotes. Os cards dos projetos configurados abrem suas páginas HTML internas; os botões de leitura dos capítulos apontam para o MangaDex. Colaborações com o grupo são aceitas. Capítulos agendados ou indisponíveis não são mostrados. A página inicial não exibe uma seção de últimos lançamentos.
 
-As Vercel Functions estão em `api/`: `/api/projetos`, `/api/lancamentos`, `/api/manga?id=UUID` e `/api/capitulos?manga=UUID`. O módulo `api/_mangadex.js` centraliza configuração, consultas, filtros e cache. As respostas públicas usam o cache compartilhado da CDN da Vercel por cinco minutos, com atualização em segundo plano. Metadados ficam em cache de processo por até 24 horas, e o navegador conserva a última resposta válida para falhas temporárias. O cache em memória é apenas uma otimização; o funcionamento não depende dele.
+As Vercel Functions estão em `api/`: `/api/projetos`, `/api/lancamentos`, `/api/manga?id=UUID`, `/api/capitulos?manga=UUID` e `/api/capa?manga=UUID&arquivo=NOME`. A rota de capas entrega as imagens pelo próprio domínio, usando apenas arquivos obtidos do relacionamento `cover_art` do MangaDex. O módulo `api/_mangadex.js` centraliza configuração, consultas, filtros e cache. As respostas públicas usam o cache compartilhado da CDN da Vercel por cinco minutos, com atualização em segundo plano; capas ficam em cache por 24 horas. Metadados ficam em cache de processo por até 24 horas, e o navegador conserva a última resposta válida para falhas temporárias. O cache em memória é apenas uma otimização; o funcionamento não depende dele.
 
 ### Adicionar um projeto
 
 1. Publique ao menos um capítulo seguro em português brasileiro no MangaDex com a KokoroScans entre os grupos responsáveis. O mangá passará a aparecer automaticamente no catálogo após a atualização do cache, mesmo antes de existir uma página no site. Nesse caso, o card aponta para a obra no MangaDex e mostra status `Não definido`.
 2. Copie o UUID da URL da obra no MangaDex, por exemplo `https://mangadex.org/title/UUID`.
 3. Crie manualmente `mangas/nome-do-manga.html` a partir do modelo visual de uma página existente. Mantenha `<script src="manga-page.js" defer></script>` e use `<body data-manga-slug="nome-do-manga">`. Não cadastre capítulos no HTML; deixe `<div class="chapter-list" data-chapter-list></div>`.
-4. Adicione um objeto ao `mangas.json` com `id` interno exclusivo, `mangadex_id`, `slug`, `pagina` (por exemplo `/mangas/nome-do-manga.html`), `status`, `titulo`, `sinopse` e `capa`. Campos opcionais podem conter `""`. O `slug` deve coincidir com `data-manga-slug` e o caminho de `pagina` deve existir. Assim que o arquivo e o JSON forem publicados, o card apontará para a página interna.
+4. Adicione um objeto ao `mangas.json` com `id` interno exclusivo, `mangadex_id`, `slug`, `pagina` (por exemplo `/mangas/nome-do-manga.html`), `status`, `titulo`, `sinopse` e `capa`. Campos opcionais podem conter `""`. O `slug` deve coincidir com `data-manga-slug` e o caminho de `pagina` deve existir. Assim que o arquivo e o JSON forem publicados, imagem, título e botão do card apontarão para a página interna, com URL limpa `/mangas/nome-do-manga`.
 5. Defina `status` manualmente como `Ativo`, `Pausado`, `Concluído`, `Abandonado` ou `Em breve`. O status da obra original é independente e vem do MangaDex.
 6. Para sinopse, escreva em `sinopse` o texto em português brasileiro. Se ficar vazio, será usada apenas `description["pt-br"]` do MangaDex. Se também não houver, o site exibirá uma mensagem de indisponibilidade. Não há tradução automática.
 
@@ -122,6 +122,6 @@ Os direitos das obras pertencem aos respectivos autores e titulares. Este reposi
 
 Feito por fãs, para fãs.
 
-[Site oficial](https://kokoroscans.vercel.app/) · [Discord](https://discord.gg/xTHuFMCSbt)
+[Site oficial](https://kokoro-scans-jade.vercel.app/) · [Discord](https://discord.gg/xTHuFMCSbt)
 
 </div>

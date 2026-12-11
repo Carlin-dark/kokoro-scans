@@ -244,31 +244,6 @@
         </div>
     </section>
 
-    <!-- Últimos lançamentos -->
-    <section class="py-12 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="lancamentos-heading">
-        <h2 id="lancamentos-heading" class="text-3xl sm:text-4xl font-bold tracking-tight mb-8">Últimos <span class="text-blue-400">Lançamentos</span></h2>
-        <p x-show="releasesLoading" class="text-gray-400">Carregando lançamentos...</p>
-        <p x-show="releasesError" x-text="releasesError" class="text-gray-400"></p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <template x-for="release in releases" :key="release.id">
-                <article class="glass-card rounded-2xl overflow-hidden flex gap-4 p-4">
-                    <a :href="getInternalUrl(release.manga)" class="w-24 shrink-0 aspect-[2/3] bg-gray-900 rounded-xl overflow-hidden">
-                        <img x-show="release.manga.capa" :src="release.manga.capa" :alt="'Capa de ' + release.manga.titulo" loading="lazy" class="w-full h-full object-cover">
-                        <span x-show="!release.manga.capa" class="text-xs text-gray-500 block p-2">Capa indisponível</span>
-                    </a>
-                    <div class="min-w-0 flex flex-col gap-2">
-                        <a :href="getInternalUrl(release.manga)" class="font-bold text-white hover:text-blue-400" x-text="release.manga.titulo"></a>
-                        <p class="text-sm text-gray-300" x-text="chapterLabel(release)"></p>
-                        <p x-show="release.titulo" class="text-xs text-gray-400" x-text="release.titulo"></p>
-                        <time class="text-xs text-gray-500" x-text="release.data"></time>
-                        <a :href="release.url" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-400 hover:text-blue-300">Ler no MangaDex ↗</a>
-                    </div>
-                </article>
-            </template>
-        </div>
-        <p class="text-xs text-gray-500 mt-6">Dados e capas: <a href="https://mangadex.org" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">MangaDex</a>.</p>
-    </section>
-
     <!-- Projetos / Catálogo -->
     <section id="projetos" class="py-20 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
@@ -336,16 +311,11 @@
                         </div>
                         <p x-show="manga.ultimoCapitulo" class="text-xs text-gray-400" x-text="'Último capítulo: ' + manga.ultimoCapitulo"></p>
 
-                        <!-- Botões de Ação Dinâmicos -->
+                        <!-- Acesso à página individual do projeto -->
                         <div class="flex flex-wrap gap-2">
-                            <a :href="manga.mangadex_url" target="_blank" class="flex-1 py-2.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 border border-indigo-500/30 hover:border-indigo-500 text-indigo-300 hover:text-white font-medium text-xs text-center transition-all flex items-center justify-center gap-1.5">
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> MangaDex
+                            <a :href="getInternalUrl(manga)" class="flex-1 py-2.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 border border-indigo-500/30 hover:border-indigo-500 text-indigo-300 hover:text-white font-medium text-xs text-center transition-all flex items-center justify-center gap-1.5">
+                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i> <span x-text="manga.pagina ? 'Abrir projeto' : 'Abrir no MangaDex'"></span>
                             </a>
-                            <template x-if="manga.sakura_url">
-                                <a :href="manga.sakura_url" target="_blank" class="flex-1 py-2.5 rounded-xl bg-pink-600/20 hover:bg-pink-600 border border-pink-500/30 hover:border-pink-500 text-pink-300 hover:text-white font-medium text-xs text-center transition-all flex items-center justify-center gap-1.5">
-                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Sakura Mangás
-                                </a>
-                            </template>
                         </div>
                     </div>
                 </div>
@@ -515,11 +485,8 @@
                 mangas: [],
                 equipe: [],
                 allGenres: [],
-                releases: [],
                 catalogLoading: true,
-                releasesLoading: true,
                 catalogError: '',
-                releasesError: '',
                 
                 async initSite() {
                     try {
@@ -544,10 +511,7 @@
                             this[errorKey] = this[key].length ? 'Dados salvos exibidos; a atualização está temporariamente indisponível.' : 'Dados temporariamente indisponíveis. Tente novamente em instantes.';
                         } finally { this[loadingKey] = false; }
                     };
-                    await Promise.all([
-                        load('/api/projetos', 'mangas', 'catalogLoading', 'catalogError', 'kokoro-projetos-v1'),
-                        load('/api/lancamentos', 'releases', 'releasesLoading', 'releasesError', 'kokoro-lancamentos-v1')
-                    ]);
+                    await load('/api/projetos', 'mangas', 'catalogLoading', 'catalogError', 'kokoro-projetos-v2');
                     this.allGenres = [...new Set(this.mangas.flatMap(m => m.generos || []))].sort();
                     this.$nextTick(() => window.lucide?.createIcons());
                 },
@@ -567,9 +531,8 @@
                 },
 
                 getInternalUrl(manga) {
-                    return manga.pagina || manga.mangadex_url;
+                    return manga.pagina ? manga.pagina.replace(/\.html$/, '') : manga.mangadex_url;
                 },
-                chapterLabel(chapter) { return chapter.numero ? `Capítulo ${chapter.numero}` : 'Capítulo especial'; },
                 credits(manga) { return [...new Set([...(manga.autores || []), ...(manga.artistas || [])])].join(' · '); }
             }
         }
