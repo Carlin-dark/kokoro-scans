@@ -131,9 +131,14 @@
   const shareButton = document.querySelector('[data-share]');
   const toast = document.querySelector('[data-toast]');
   shareButton?.addEventListener('click', async () => {
-    const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+    const slug = document.body.dataset.mangaSlug;
+    const url = slug ? `${location.origin}/api/compartilhar?slug=${encodeURIComponent(slug)}` : location.href;
     try {
-      if (navigator.share) await navigator.share({ title: document.querySelector('h1')?.textContent || 'Kokoro Scans', url });
+      if (navigator.share) await navigator.share({
+        title: document.querySelector('h1')?.textContent || 'Kokoro Scans',
+        text: (synopsis?.textContent || '').trim().slice(0, 157),
+        url
+      });
       else { await navigator.clipboard.writeText(url); toast.textContent = 'Link copiado para compartilhar.'; toast.classList.add('is-visible'); setTimeout(() => toast.classList.remove('is-visible'), 2800); }
     } catch (e) { if (e.name !== 'AbortError' && toast) { toast.textContent = 'Não foi possível compartilhar.'; toast.classList.add('is-visible'); setTimeout(() => toast.classList.remove('is-visible'), 2800); } }
   });
