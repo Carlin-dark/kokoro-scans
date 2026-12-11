@@ -1,138 +1,123 @@
 (() => {
-    const synopsis = document.querySelector("[data-synopsis]");
-    const synopsisToggle = document.querySelector("[data-synopsis-toggle]");
-
-    if (synopsis && synopsisToggle) {
-        const isTruncated = synopsis.scrollHeight > synopsis.clientHeight + 1;
-        synopsisToggle.hidden = !isTruncated;
-
-        if (isTruncated) {
-            synopsis.classList.add("is-truncated");
-        }
-
-        synopsisToggle.addEventListener("click", () => {
-            const isExpanded = synopsisToggle.getAttribute("aria-expanded") === "true";
-            synopsisToggle.setAttribute("aria-expanded", String(!isExpanded));
-            synopsis.classList.toggle("is-expanded", !isExpanded);
-            synopsisToggle.querySelector("[data-toggle-label]").textContent = isExpanded
-                ? "Ler sinopse completa"
-                : "Mostrar menos";
-        });
+  const slug = document.body.dataset.mangaSlug || location.pathname.split('/').pop().replace(/\.html$/, '');
+  const list = document.querySelector('[data-chapter-list]');
+  const total = document.querySelector('.chapter-total');
+  const synopsis = document.querySelector('[data-synopsis]');
+  const toggle = document.querySelector('[data-synopsis-toggle]');
+  const status = document.createElement('p');
+  status.className = 'api-message';
+  list?.before(status);
+  const setText = (selector, value) => { const el = document.querySelector(selector); if (el && value) el.textContent = value; };
+  const message = value => { status.textContent = value; };
+  const cacheRead = key => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; } };
+  const cacheWrite = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {} };
+  const request = async (url, key) => {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('API indisponível');
+      const value = await response.json();
+      cacheWrite(key, value);
+      return value;
+    } catch (e) {
+      const saved = cacheRead(key);
+      if (saved) { message('Exibindo dados salvos. A atualização está temporariamente indisponível.'); return saved; }
+      throw e;
     }
-
-    const chapterList = document.querySelector("[data-chapter-list]");
-
-    if (chapterList) {
-        const entries = [...chapterList.querySelectorAll("[data-chapter-number]")];
-
-        if (entries.length === 0) {
-            throw new Error("Adicione pelo menos um capítulo à lista desta página.");
-        }
-
-        const chapterTotal = chapterList.closest(".chapter-card")?.querySelector(".chapter-total");
-        if (!chapterTotal) {
-            throw new Error("O total de capítulos não foi encontrado nesta página.");
-        }
-
-        chapterTotal.textContent = `Total: ${entries.length}`;
-
-        for (const entry of entries) {
-            const number = entry.dataset.chapterNumber.trim();
-            const titleText = entry.dataset.chapterTitle?.trim() || `Capítulo ${number}`;
-            const chapterUrl = entry.dataset.chapterUrl.trim();
-
-            if (!/^\d{1,3}$/.test(number)) {
-                throw new Error(`Número de capítulo inválido: ${number}`);
-            }
-
-            const row = document.createElement(chapterUrl ? "a" : "div");
-            row.className = chapterUrl ? "chapter-row" : "chapter-row chapter-row-pending";
-
-            if (chapterUrl) {
-                const url = new URL(chapterUrl, window.location.href);
-                if (url.protocol !== "https:" && url.protocol !== "http:") {
-                    throw new Error(`URL de capítulo inválida: ${chapterUrl}`);
-                }
-
-                row.href = url.href;
-                row.target = "_blank";
-                row.rel = "noopener noreferrer";
-            }
-
-            const badge = document.createElement("span");
-            badge.className = "chapter-number";
-            badge.textContent = number;
-
-            const copy = document.createElement("span");
-            copy.className = "chapter-copy";
-
-            const title = document.createElement("span");
-            title.className = "chapter-name";
-            title.textContent = titleText;
-
-            const subtitle = document.createElement("span");
-            subtitle.className = "chapter-subtitle";
-            subtitle.textContent = "Kokoro Scans · Português (BR)";
-            copy.append(title, subtitle);
-
-            const action = document.createElement("span");
-            action.className = "chapter-action";
-            action.textContent = chapterUrl ? "Ler ↗" : "Link do capítulo não informado";
-
-            row.append(badge, copy, action);
-            entry.replaceWith(row);
-        }
+  };
+  function updateToggle() {
+    if (!synopsis || !toggle) return;
+    synopsis.classList.remove('is-expanded', 'is-truncated');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.querySelector('[data-toggle-label]').textContent = 'Ler sinopse completa';
+    const truncated = synopsis.scrollHeight > synopsis.clientHeight + 1;
+    toggle.hidden = !truncated;
+    if (truncated) synopsis.classList.add('is-truncated');
+  }
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    synopsis.classList.toggle('is-expanded', !expanded);
+    toggle.querySelector('[data-toggle-label]').textContent = expanded ? 'Ler sinopse completa' : 'Mostrar menos';
+  });
+  const badge = value => { const el = document.createElement('span'); el.className = 'metadata-badge'; el.textContent = value; return el; };
+  function renderManga(m) {
+    setText('.series-title', m.titulo);
+    document.title = `${m.titulo} | Kokoro Scans`;
+    const cover = document.querySelector('.series-cover');
+    if (cover && m.capa) { cover.src = m.capa; cover.alt = `Capa de ${m.titulo}`; }
+    if (cover && !m.capa) { cover.removeAttribute('src'); cover.alt = 'Capa indisponível'; }
+    const read = document.querySelector('.read-button');
+    if (read) read.href = m.mangadex_url;
+    if (synopsis) { synopsis.replaceChildren(); const p = document.createElement('p'); p.textContent = m.sinopse; synopsis.append(p); requestAnimationFrame(updateToggle); }
+    const row = document.querySelector('.metadata-row');
+    if (row) {
+      row.replaceChildren();
+      const translation = badge(`Tradução: ${m.status}`);
+      if (m.status === 'Ativo') translation.classList.add('is-active');
+      row.append(translation, badge(`${m.capitulos} capítulos`));
+      if (m.ultima_atualizacao) row.append(badge(`Atualizado em ${m.ultima_atualizacao}`));
+      if (m.statusObra) row.append(badge(`Obra: ${m.statusObra}`));
     }
-
-    const shareButton = document.querySelector("[data-share]");
-    const toast = document.querySelector("[data-toast]");
-    let toastTimeout;
-
-    function showToast(message) {
-        if (!toast) {
-            return;
-        }
-
-        toast.textContent = message;
-        toast.classList.add("is-visible");
-        window.clearTimeout(toastTimeout);
-        toastTimeout = window.setTimeout(() => {
-            toast.classList.remove("is-visible");
-        }, 2800);
+    const genres = document.querySelector('.genre-list');
+    if (genres) genres.replaceChildren(...m.generos.map(name => { const tag = document.createElement('span'); tag.className = 'genre-tag'; tag.textContent = name; return tag; }));
+    const details = document.querySelector('.details-grid');
+    if (details) {
+      details.querySelectorAll('[data-api-detail]').forEach(el => el.remove());
+      const fields = [
+        ['Títulos alternativos', m.titulosAlternativos?.flatMap(t => Object.values(t)).filter(Boolean).join(' · ')],
+        ['Autor', m.autores?.join(' · ')], ['Artista', m.artistas?.join(' · ')], ['Ano', m.ano], ['Demografia', m.demografia]
+      ];
+      for (const [label, value] of fields) if (value) {
+        const section = document.createElement('section'); section.dataset.apiDetail = '';
+        const heading = document.createElement('h2'); heading.className = 'section-heading'; heading.textContent = label;
+        const copy = document.createElement('div'); copy.className = 'team-credit'; copy.textContent = String(value);
+        section.append(heading, copy); details.append(section);
+      }
     }
-
-    if (shareButton) {
-        shareButton.addEventListener("click", async () => {
-            const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href;
-            const shareData = {
-                title: document.querySelector("h1").textContent.trim(),
-                url: canonicalUrl || window.location.href,
-            };
-
-            if (navigator.share) {
-                try {
-                    await navigator.share(shareData);
-                    return;
-                } catch (error) {
-                    if (error.name === "AbortError") {
-                        return;
-                    }
-
-                    console.error("Não foi possível abrir o compartilhamento nativo.", error);
-                }
-            }
-
-            try {
-                if (!navigator.clipboard) {
-                    throw new Error("A área de transferência não está disponível neste navegador.");
-                }
-
-                await navigator.clipboard.writeText(shareData.url);
-                showToast("Link copiado para compartilhar.");
-            } catch (error) {
-                console.error("Não foi possível copiar o link para compartilhar.", error);
-                showToast("Não foi possível copiar. Copie o endereço pela barra do navegador.");
-            }
-        });
+  }
+  function renderChapters(chapters) {
+    if (!list) return;
+    list.replaceChildren();
+    if (total) total.textContent = `Total: ${chapters.length}`;
+    if (!chapters.length) { message('Nenhum capítulo publicado pela equipe até agora.'); return; }
+    for (const chapter of chapters) {
+      const row = document.createElement('a'); row.className = 'chapter-row'; row.href = chapter.url; row.target = '_blank'; row.rel = 'noopener noreferrer';
+      const number = document.createElement('span'); number.className = 'chapter-number'; number.textContent = chapter.numero || '★';
+      const copy = document.createElement('span'); copy.className = 'chapter-copy';
+      const name = document.createElement('span'); name.className = 'chapter-name'; name.textContent = chapter.numero ? `Capítulo ${chapter.numero}${chapter.titulo ? ` · ${chapter.titulo}` : ''}` : (chapter.titulo || 'Capítulo especial');
+      const sub = document.createElement('span'); sub.className = 'chapter-subtitle'; sub.textContent = ['Kokoro Scans · Português (BR)', chapter.volume && `Volume ${chapter.volume}`, chapter.data].filter(Boolean).join(' · ');
+      const action = document.createElement('span'); action.className = 'chapter-action'; action.textContent = 'Ler ↗';
+      copy.append(name, sub); row.append(number, copy, action); list.append(row);
     }
+  }
+  async function init() {
+    message('Carregando informações e capítulos...');
+    if (list) list.replaceChildren();
+    try {
+      const response = await fetch('/mangas.json');
+      if (!response.ok) throw new Error('Configuração indisponível');
+      const projects = await response.json();
+      const project = projects.find(p => p.slug === slug);
+      if (!project || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(project.mangadex_id || '')) { message('Mangá não encontrado na configuração.'); return; }
+      const id = project.mangadex_id;
+      const [mangaResult, chapterResult] = await Promise.allSettled([
+        request(`/api/manga?id=${encodeURIComponent(id)}`, `kokoro-manga-${id}`),
+        request(`/api/capitulos?manga=${encodeURIComponent(id)}`, `kokoro-capitulos-${id}`)
+      ]);
+      if (mangaResult.status === 'fulfilled') renderManga(mangaResult.value);
+      if (chapterResult.status === 'fulfilled') renderChapters(chapterResult.value);
+      if (mangaResult.status === 'rejected' || chapterResult.status === 'rejected') message('Informações temporariamente indisponíveis. Tente novamente em instantes.');
+      else if (chapterResult.value.length) message('');
+    } catch (e) { message('Não foi possível carregar as informações. Tente novamente em instantes.'); }
+  }
+  const shareButton = document.querySelector('[data-share]');
+  const toast = document.querySelector('[data-toast]');
+  shareButton?.addEventListener('click', async () => {
+    const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: document.querySelector('h1')?.textContent || 'Kokoro Scans', url });
+      else { await navigator.clipboard.writeText(url); toast.textContent = 'Link copiado para compartilhar.'; toast.classList.add('is-visible'); setTimeout(() => toast.classList.remove('is-visible'), 2800); }
+    } catch (e) { if (e.name !== 'AbortError' && toast) { toast.textContent = 'Não foi possível compartilhar.'; toast.classList.add('is-visible'); setTimeout(() => toast.classList.remove('is-visible'), 2800); } }
+  });
+  init();
 })();
