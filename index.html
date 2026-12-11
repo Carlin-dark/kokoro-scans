@@ -43,78 +43,80 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0b0d12;
+            background-color: #18181b;
             color: #f3f4f6;
             overflow-x: hidden;
         }
         .glass {
-            background: rgba(15, 18, 28, 0.7);
+            background: rgba(31, 31, 34, 0.86);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(237, 213, 158, 0.15);
         }
         .glass-card {
-            background: rgba(20, 24, 39, 0.4);
+            background: rgba(35, 35, 38, 0.88);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .glass-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(99, 102, 241, 0.3);
-            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2);
+            border-color: rgba(232, 188, 91, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.26);
         }
         .glow-blue {
-            box-shadow: 0 0 40px -5px rgba(59, 130, 246, 0.15);
+            box-shadow: 0 0 40px -5px rgba(232, 188, 91, 0.15);
         }
         .glow-purple {
-            box-shadow: 0 0 40px -5px rgba(147, 51, 234, 0.15);
+            box-shadow: 0 0 40px -5px rgba(232, 188, 91, 0.15);
         }
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #0b0d12;
+            background: #18181b;
         }
         ::-webkit-scrollbar-thumb {
-            background: #222533;
+            background: #3f3f46;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #3b82f6;
+            background: #d7a840;
         }
     </style>
+    <link rel="stylesheet" href="assets/site-theme.css">
 </head>
 <body x-data="siteState()" x-init="initSite()">
 
     <!-- Loading Screen -->
-    <div x-show="loading" class="fixed inset-0 z-50 bg-[#0b0d12] flex flex-col items-center justify-center">
-        <div class="w-16 h-16 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+    <div x-show="loading" class="fixed inset-0 z-50 bg-[#18181b] flex flex-col items-center justify-center">
+        <div class="w-16 h-16 border-4 border-stone-500 border-t-transparent rounded-full animate-spin"></div>
         <p class="mt-4 text-gray-400 font-medium tracking-wider animate-pulse">CARREGANDO KOKORO SCANS...</p>
     </div>
 
     <!-- Background Gradient Grids & Partículas -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-900/10 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-purple-900/10 rounded-full blur-[120px]"></div>
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-amber-900/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-yellow-900/10 rounded-full blur-[120px]"></div>
     </div>
 
     <!-- Navbar -->
     <nav class="fixed top-0 left-0 right-0 z-40 glass border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="#" class="flex items-center gap-3 group">
-                <span class="text-2xl font-black bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent uppercase tracking-wider">Kokoro Scans</span>
+                <span class="text-2xl font-black bg-gradient-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent uppercase tracking-wider">Kokoro Scans</span>
             </a>
             
             <!-- Desktop Menu -->
             <div class="hidden md:flex items-center gap-8 font-medium text-sm text-gray-300">
-                <a href="#home" class="hover:text-blue-400 transition-colors">Início</a>
-                <a href="#sobre" class="hover:text-blue-400 transition-colors">Sobre Nós</a>
-                <a href="#projetos" class="hover:text-blue-400 transition-colors">Projetos</a>
-                <a href="#equipe" class="hover:text-blue-400 transition-colors">Equipe</a>
-                <a href="#recrutamento" class="hover:text-blue-400 transition-colors">Recrutamento</a>
-                <a href="https://discord.gg/xTHuFMCSbt" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-full flex items-center gap-2 transition-all shadow-md shadow-blue-600/20">
+                <a href="#home" class="hover:text-amber-400 transition-colors">Início</a>
+                <a href="#projetos" class="hover:text-amber-400 transition-colors">Projetos</a>
+                <a href="#equipe" class="hover:text-amber-400 transition-colors">Equipe</a>
+                <a href="#sobre" class="hover:text-amber-400 transition-colors">Sobre Nós</a>
+                <a href="#recrutamento" class="hover:text-amber-400 transition-colors">Recrutamento</a>
+                <a href="#projetos" aria-label="Buscar projetos" class="hover:text-amber-400 transition-colors"><i data-lucide="search" class="w-4 h-4"></i></a>
+                <a href="https://discord.gg/xTHuFMCSbt" target="_blank" class="bg-amber-600 hover:bg-amber-500 text-white px-5 py-2.5 rounded-full flex items-center gap-2 transition-all shadow-md shadow-amber-600/20">
                     <i data-lucide="message-square" class="w-4 h-4"></i> Discord
                 </a>
             </div>
@@ -129,173 +131,89 @@
         <!-- Mobile Dropdown -->
         <div x-show="mobileMenu" x-transition class="md:hidden glass border-t border-white/5 px-4 pt-4 pb-6 space-y-3 absolute top-20 left-0 w-full">
             <a href="#home" @click="mobileMenu = false" class="block py-2 text-gray-300 hover:text-white">Início</a>
-            <a href="#sobre" @click="mobileMenu = false" class="block py-2 text-gray-300 hover:text-white">Sobre Nós</a>
             <a href="#projetos" @click="mobileMenu = false" class="block py-2 text-gray-300 hover:text-white">Projetos</a>
             <a href="#equipe" @click="mobileMenu = false" class="block py-2 text-gray-300 hover:text-white">Equipe</a>
+            <a href="#sobre" @click="mobileMenu = false" class="block py-2 text-gray-300 hover:text-white">Sobre Nós</a>
             <a href="#recrutamento" @click="mobileMenu = false" class="block py-2 text-gray-300 hover:text-white">Recrutamento</a>
-            <a href="https://discord.gg/xTHuFMCSbt" target="_blank" class="w-full bg-blue-600 text-white py-3 rounded-xl flex items-center justify-center gap-2 font-medium">
+            <a href="https://discord.gg/xTHuFMCSbt" target="_blank" class="w-full bg-amber-600 text-white py-3 rounded-xl flex items-center justify-center gap-2 font-medium">
                 <i data-lucide="message-square" class="w-5 h-5"></i> Entrar no Discord
             </a>
         </div>
     </nav>
 
-    <!-- Hero / Home -->
-    <header id="home" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-widest">
-                     TRADUÇÕES DE ALTA QUALIDADE
-                </div>
-                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-                   Mangas Traduzidos para a <br class="hidden sm:inline">
-                    <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-500 bg-clip-text text-transparent">Comunidade Brasileira</span>
-                </h1>
-                <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
-                    A Kokoro Scans é um grupo dedicado à tradução de mangás para a comunidade brasileira. Nosso objetivo é entregar traduções de qualidade, com respeito às obras e aos autores, sempre buscando a melhor experiência de leitura.
-                </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                    <a href="https://discord.gg/xTHuFMCSbt" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold flex items-center justify-center gap-3 transition-all transform hover:-translate-y-0.5 shadow-lg shadow-blue-600/20">
-                        <i data-lucide="message-square" class="w-5 h-5"></i> Entrar no Discord
-                    </a>
-                    <a href="#projetos" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-semibold flex items-center justify-center gap-3 transition-all transform hover:-translate-y-0.5">
-                        <i data-lucide="book-open" class="w-5 h-5"></i> Ver Projetos
-                    </a>
-                </div>
-                
-                <!-- Stats -->
-                <div class="grid grid-cols-3 gap-4 max-w-md pt-8 mx-auto lg:mx-0 border-t border-white/5">
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent" x-text="mangas.length">0</div>
-                        <div class="text-xs text-gray-500 font-medium uppercase mt-1">Projetos</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent" x-text="totalCapitulos()">19+</div>
-                        <div class="text-xs text-gray-500 font-medium uppercase mt-1">Capítulos</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent" x-text="equipe.length">0</div>
-                        <div class="text-xs text-gray-500 font-medium uppercase mt-1">Na Equipe</div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Banner Imagem -->
-            <div class="lg:col-span-5 relative flex justify-center">
-                <div class="absolute inset-0 bg-gradient-to-tr from-blue-500/20 to-purple-500/20 rounded-2xl blur-2xl opacity-60"></div>
-                <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl glow-purple max-w-md lg:max-w-none w-full">
-                    <img src="assets/images/image/82269e9ba960ed22/0c88b5633fac9e0d7afbcac01cc8f5db.jpg" alt="Kokoro Scans Banner" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
-                </div>
+    <!-- Destaque principal -->
+    <header id="home" class="home-hero relative z-10 max-w-7xl mx-auto">
+        <div class="home-hero-copy">
+            <span class="home-eyebrow">Traduções de alta qualidade</span>
+            <h1>Mangás traduzidos para a <span>comunidade brasileira</span></h1>
+            <p>A Kokoro Scans é um grupo dedicado à tradução de mangás para a comunidade brasileira. Entregamos traduções de qualidade, com respeito às obras e aos autores, sempre buscando a melhor experiência de leitura.</p>
+            <div class="home-hero-actions">
+                <a href="https://discord.gg/xTHuFMCSbt" target="_blank" rel="noopener noreferrer" class="home-primary-action"><i data-lucide="message-square" class="w-4 h-4"></i> Entrar no Discord</a>
+                <a href="#projetos" class="home-secondary-action"><i data-lucide="book-open" class="w-4 h-4"></i> Ver Projetos</a>
             </div>
         </div>
+        <aside class="home-stats" aria-label="Números da Kokoro Scans">
+            <div><i data-lucide="book-open"></i><strong x-text="mangas.length">0</strong><span>Projetos</span></div>
+            <div><i data-lucide="layers"></i><strong x-text="totalCapitulos()">0</strong><span>Capítulos</span></div>
+            <div><i data-lucide="users"></i><strong x-text="equipe.length">0</strong><span>Na equipe</span></div>
+        </aside>
     </header>
-
-    <!-- Sobre Nós -->
-    <section id="sobre" class="py-20 bg-[#0e111a]/60 relative z-10 border-y border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Quem Somos & Nossa <span class="text-blue-400">Missão</span></h2>
-                <p class="text-gray-400 text-sm sm:text-base">Conheça um pouco mais sobre a nossa essência e como trabalhamos duro para trazer os melhores capítulos.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-                <div class="glass-card p-8 rounded-2xl space-y-4">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400">
-                        <i data-lucide="heart" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold">Amor à Arte</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Cada mangá possui uma alma única, transmitida pelo traço do autor. Nossa equipe respeita cada detalhe, buscando adaptar e traduzir com o máximo de fidelidade linguística e estética possível.
-                    </p>
-                </div>
-                <div class="glass-card p-8 rounded-2xl space-y-4">
-                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400">
-                        <i data-lucide="zap" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold">Experiência Premium</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Não entregamos apenas textos traduzidos. Oferecemos uma limpeza impecável dos balões (cleaning), reconstrução cirúrgica de cenários (redraw) e fontes harmoniosas (typesetting).
-                    </p>
-                </div>
-            </div>
-
-            <!-- Timeline sem a palavra 'Linha do Tempo' -->
-            <div class="mt-16 max-w-3xl mx-auto">
-                <div class="relative border-l border-white/10 ml-4 md:ml-32 space-y-8">
-                    <div class="relative pl-6">
-                        <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-blue-500 border-4 border-[#0b0d12]"></div>
-                        <span class="text-xs font-semibold text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-full">Julho 2026</span>
-                        <h4 class="text-base font-bold mt-2 text-white">Lançamento do Site Oficial</h4>
-                        <p class="text-gray-400 text-sm mt-1">Desenvolvimento de uma plataforma moderna integrada para expansão da comunidade.</p>
-                    </div>
-                    <div class="relative pl-6">
-                        <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-purple-500 border-4 border-[#0b0d12]"></div>
-                        <span class="text-xs font-semibold text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded-full">Junho 2026</span>
-                        <h4 class="text-base font-bold mt-2 text-white">Consolidação e Parcerias</h4>
-                        <p class="text-gray-400 text-sm mt-1">Estreia de novos projetos e expansão das traduções na plataforma MangaDex.</p>
-                    </div>
-                    <div class="relative pl-6">
-                        <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-indigo-500 border-4 border-[#0b0d12]"></div>
-                        <span class="text-xs font-semibold text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full">Início 2026</span>
-                        <h4 class="text-base font-bold mt-2 text-white">Fundação da Kokoro Scans</h4>
-                        <p class="text-gray-400 text-sm mt-1">O grupo nasce com o firme propósito de trazer obras incríveis com qualidade cirúrgica.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Projetos / Catálogo -->
-    <section id="projetos" class="py-20 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Nossos <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Projetos</span></h2>
-            <p class="text-gray-400 text-sm sm:text-base">Explore os mangás que traduzimos. Use a barra de pesquisa ou os filtros rápidos abaixo.</p>
+    <section id="projetos" class="home-projects relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="home-section-heading">
+            <div>
+                <h2><i data-lucide="book-open" aria-hidden="true"></i> Projetos</h2>
+                <p>Explore os mangás traduzidos pela Kokoro Scans.</p>
+            </div>
         </div>
 
         <!-- Filtros e Busca -->
-        <div class="glass p-5 rounded-2xl mb-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="home-search glass p-5 rounded-2xl mb-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             <div class="md:col-span-5 relative">
                 <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-4 top-3.5"></i>
-                <input type="text" x-model="searchQuery" placeholder="Buscar mangá..." class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-sm focus:outline-none focus:border-blue-500 transition-colors placeholder:text-gray-500">
+                <input type="text" x-model="searchQuery" placeholder="Buscar mangás, capítulos ou gêneros..." class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-sm focus:outline-none focus:border-amber-500 transition-colors placeholder:text-gray-500">
             </div>
             <div class="md:col-span-4">
-                <select x-model="selectedGenre" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-sm focus:outline-none focus:border-blue-500 transition-colors text-gray-300">
-                    <option value="" class="bg-[#0b0d12]">Todos os Gêneros</option>
+                <select x-model="selectedGenre" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-sm focus:outline-none focus:border-amber-500 transition-colors text-gray-300">
+                    <option value="" class="bg-[#18181b]">Todos os Gêneros</option>
                     <template x-for="genre in allGenres" :key="genre">
-                        <option :value="genre" x-text="genre" class="bg-[#0b0d12]"></option>
+                        <option :value="genre" x-text="genre" class="bg-[#18181b]"></option>
                     </template>
                 </select>
             </div>
             <div class="md:col-span-3">
-                <select x-model="selectedStatus" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-sm focus:outline-none focus:border-blue-500 transition-colors text-gray-300">
-                    <option value="" class="bg-[#0b0d12]">Todos os Status</option>
-                    <option value="Ativo" class="bg-[#0b0d12]">Ativo</option>
-                    <option value="Pausado" class="bg-[#0b0d12]">Pausado</option>
-                    <option value="Concluído" class="bg-[#0b0d12]">Concluído</option>
-                    <option value="Abandonado" class="bg-[#0b0d12]">Abandonado</option>
-                    <option value="Em breve" class="bg-[#0b0d12]">Em breve</option>
-                    <option value="Não definido" class="bg-[#0b0d12]">Não definido</option>
+                <select x-model="selectedStatus" class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-sm focus:outline-none focus:border-amber-500 transition-colors text-gray-300">
+                    <option value="" class="bg-[#18181b]">Todos os Status</option>
+                    <option value="Ativo" class="bg-[#18181b]">Ativo</option>
+                    <option value="Pausado" class="bg-[#18181b]">Pausado</option>
+                    <option value="Concluído" class="bg-[#18181b]">Concluído</option>
+                    <option value="Abandonado" class="bg-[#18181b]">Abandonado</option>
+                    <option value="Em breve" class="bg-[#18181b]">Em breve</option>
+                    <option value="Não definido" class="bg-[#18181b]">Não definido</option>
                 </select>
             </div>
         </div>
 
+        <div class="catalog-layout">
+        <div class="catalog-main">
         <!-- Grid de Mangas -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="catalog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <template x-for="manga in filteredMangas()" :key="manga.id">
-                <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-full group">
+                <div class="catalog-card glass-card rounded-2xl overflow-hidden flex flex-col h-full group">
                     <!-- Link interno na imagem da Capa -->
-                    <a :href="getInternalUrl(manga)" class="relative aspect-[16/10] overflow-hidden bg-gray-900 block">
+                    <a :href="getInternalUrl(manga)" class="catalog-cover relative overflow-hidden bg-gray-900 block">
                         <img x-show="manga.capa" :src="manga.capa" :alt="'Capa de ' + manga.titulo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <span x-show="!manga.capa" class="absolute inset-0 flex items-center justify-center text-sm text-gray-500">Capa indisponível</span>
-                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold shadow-lg"
-                              :class="manga.status === 'Ativo' ? 'bg-emerald-500 text-white border border-emerald-300 shadow-emerald-500/40' : 'bg-blue-500 text-white border border-blue-300 shadow-blue-500/40'"
+                        <span class="catalog-status absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold shadow-lg"
+                              :class="manga.status === 'Ativo' ? 'bg-amber-500 text-white border border-amber-300 shadow-amber-500/40' : 'bg-amber-500 text-white border border-amber-300 shadow-amber-500/40'"
                               x-text="manga.status">
                         </span>
                     </a>
-                    <div class="p-6 flex flex-col flex-grow space-y-4">
+                    <div class="catalog-card-body p-6 flex flex-col flex-grow space-y-4">
                         <div>
                             <!-- Link interno no Título -->
                             <a :href="getInternalUrl(manga)" class="block">
-                                <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors" x-text="manga.titulo"></h3>
+                                <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition-colors" x-text="manga.titulo"></h3>
                             </a>
                             <p x-show="manga.autores?.length || manga.artistas?.length" class="text-xs text-gray-500 mt-1" x-text="credits(manga)"></p>
                             <div class="flex flex-wrap gap-1.5 mt-2">
@@ -304,7 +222,7 @@
                                 </template>
                             </div>
                         </div>
-                        <p class="text-gray-400 text-xs sm:text-sm line-clamp-3 flex-grow" x-text="manga.sinopse"></p>
+                        <p class="text-gray-400 text-xs sm:text-sm line-clamp-2 flex-grow" x-text="manga.sinopse"></p>
                         <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
                             <div>Capítulos: <span class="font-semibold text-white" x-text="manga.capitulos"></span></div>
                             <div x-show="manga.ultima_atualizacao">Atualizado: <span class="font-semibold text-white" x-text="manga.ultima_atualizacao"></span></div>
@@ -313,7 +231,7 @@
 
                         <!-- Acesso à página individual do projeto -->
                         <div class="flex flex-wrap gap-2">
-                            <a :href="getInternalUrl(manga)" class="flex-1 py-2.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 border border-indigo-500/30 hover:border-indigo-500 text-indigo-300 hover:text-white font-medium text-xs text-center transition-all flex items-center justify-center gap-1.5">
+                            <a :href="getInternalUrl(manga)" class="catalog-open flex-1 py-2.5 rounded-xl bg-stone-600/20 hover:bg-stone-600 border border-stone-500/30 hover:border-stone-500 text-stone-300 hover:text-white font-medium text-xs text-center transition-all flex items-center justify-center gap-1.5">
                                 <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Abrir projeto
                             </a>
                         </div>
@@ -329,25 +247,40 @@
             <i data-lucide="layers" class="w-12 h-12 text-gray-500 mx-auto mb-4"></i>
             <p class="text-gray-400 font-medium">Nenhum mangá encontrado com os filtros selecionados.</p>
         </div>
+        </div>
+        <aside class="home-team-preview glass" aria-label="Resumo da equipe">
+            <h3><i data-lucide="users" aria-hidden="true"></i> Equipe</h3>
+            <p>As pessoas que tornam a Kokoro Scans possível.</p>
+            <div class="home-team-list">
+                <template x-for="membro in equipe" :key="membro.nome">
+                    <div class="home-team-person">
+                        <span x-text="membro.nome"></span>
+                        <small x-text="membro.funcoes?.[0] || membro.cargo"></small>
+                    </div>
+                </template>
+            </div>
+            <a href="#equipe" class="home-team-link">Conheça a equipe <span aria-hidden="true">→</span></a>
+        </aside>
+        </div>
     </section>
 
     <!-- Equipe -->
-    <section id="equipe" class="py-20 bg-[#0e111a]/60 border-y border-white/5 relative z-10">
+    <section id="equipe" class="py-20 bg-[#202023]/60 border-y border-white/5 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Nossa <span class="text-purple-400">Equipe</span></h2>
-                <p class="text-gray-400 text-sm sm:text-base">Atualmente operando em dupla</p>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Nossa <span class="text-yellow-400">Equipe</span></h2>
+                <p class="text-gray-400 text-sm sm:text-base">Conheça quem faz parte da Kokoro Scans.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 <template x-for="membro in equipe">
-                    <div class="glass-card p-8 rounded-2xl w-full border border-purple-500/20 shadow-xl relative overflow-hidden">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl"></div>
+                    <div class="glass-card p-8 rounded-2xl w-full border border-yellow-500/20 shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-full blur-2xl"></div>
                         <div class="flex flex-col sm:flex-row items-center gap-6">
-                            <img :src="membro.avatar || 'https://cdn3.emoji.gg/emojis/72024-discord.gif'" @error="$el.src = 'https://cdn3.emoji.gg/emojis/72024-discord.gif'" :alt="membro.nome" class="w-24 h-24 rounded-2xl object-cover border-2 border-purple-500/40 shadow-md">
+                            <img :src="membro.avatar || 'https://cdn3.emoji.gg/emojis/72024-discord.gif'" @error="$el.src = 'https://cdn3.emoji.gg/emojis/72024-discord.gif'" :alt="membro.nome" class="w-24 h-24 rounded-2xl object-cover border-2 border-yellow-500/40 shadow-md">
                             <div class="text-center sm:text-left space-y-1">
                                 <h3 class="text-2xl font-bold text-white" x-text="membro.nome"></h3>
-                                <p class="text-sm font-semibold text-purple-400 uppercase tracking-widest" x-text="membro.cargo"></p>
+                                <p class="text-sm font-semibold text-yellow-400 uppercase tracking-widest" x-text="membro.cargo"></p>
                                 <p class="text-xs text-gray-500">Realiza com perfeição todas as etapas atribuídas à sua função no projeto.</p>
                             </div>
                         </div>
@@ -356,7 +289,7 @@
                             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 border-b border-white/5 pb-2">Funções Atuais</h4>
                             <div class="flex flex-wrap gap-2">
                                 <template x-for="f in membro.funcoes">
-                                    <span class="text-xs bg-purple-500/10 border border-purple-500/20 text-purple-300 px-3 py-1 rounded-full font-medium" x-text="f"></span>
+                                    <span class="text-xs bg-yellow-500/10 border border-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full font-medium" x-text="f"></span>
                                 </template>
                             </div>
                         </div>
@@ -366,46 +299,78 @@
 
             <!-- Recrutamento Banner Rápido -->
             <div class="mt-12 text-center">
-                <p class="text-sm text-gray-400">👋 Cansado de ver eles fazer tudo sozinho? <a href="#recrutamento" class="text-blue-400 hover:underline font-semibold">Venha nos ajudar!</a></p>
+                <p class="text-sm text-gray-400">👋 Cansado de ver eles fazer tudo sozinho? <a href="#recrutamento" class="text-amber-400 hover:underline font-semibold">Venha nos ajudar!</a></p>
             </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section id="sobre" class="py-20 bg-[#202023]/60 relative z-10 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Quem Somos & Nossa <span class="text-amber-400">Missão</span></h2>
+                <p class="text-gray-400 text-sm sm:text-base">Conheça um pouco mais sobre a nossa essência e como trabalhamos duro para trazer os melhores capítulos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                <div class="glass-card p-8 rounded-2xl space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Amor à Arte</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Cada mangá possui uma alma única, transmitida pelo traço do autor. Nossa equipe respeita cada detalhe, buscando adaptar e traduzir com o máximo de fidelidade linguística e estética possível.
+                    </p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl space-y-4">
+                    <div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center text-yellow-400">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Experiência Premium</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Não entregamos apenas textos traduzidos. Oferecemos uma limpeza impecável dos balões (cleaning), reconstrução cirúrgica de cenários (redraw) e fontes harmoniosas (typesetting).
+                    </p>
+                </div>
+            </div>
+
         </div>
     </section>
 
     <!-- Recrutamento Completo -->
     <section id="recrutamento" class="py-20 relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="glass p-8 sm:p-12 rounded-3xl border border-blue-500/20 relative overflow-hidden glow-blue">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
+        <div class="glass p-8 sm:p-12 rounded-3xl border border-amber-500/20 relative overflow-hidden glow-blue">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl"></div>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 space-y-6">
-                    <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-wider rounded-md">Estamos Recrutando!</span>
+                    <span class="px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider rounded-md">Estamos Recrutando!</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Faça parte do futuro da Kokoro Scans</h2>
                     <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
                         Não precisa ter experiência prévia, nós ensinamos! Se você tem computador ou celular, tempo livre e paixão por mangás, há uma vaga esperando por você. Venha fazer o grupo crescer!
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                         <div class="flex gap-3 items-start">
-                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-blue-400 flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4"></i></div>
+                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-amber-400 flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4"></i></div>
                             <div>
                                 <h4 class="font-semibold text-sm">Tradutor / Revisor</h4>
                                 <p class="text-xs text-gray-500 mt-0.5">Traduz de inglês/japonês ou revisa o português.</p>
                             </div>
                         </div>
                         <div class="flex gap-3 items-start">
-                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-purple-400 flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4"></i></div>
+                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-yellow-400 flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4"></i></div>
                             <div>
                                 <h4 class="font-semibold text-sm">Cleaner / Redrawer</h4>
                                 <p class="text-xs text-gray-500 mt-0.5">Limpa os balões e reconstrói fundos.</p>
                             </div>
                         </div>
                         <div class="flex gap-3 items-start">
-                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-indigo-400 flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4"></i></div>
+                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-stone-400 flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4"></i></div>
                             <div>
                                 <h4 class="font-semibold text-sm">Typesetter</h4>
                                 <p class="text-xs text-gray-500 mt-0.5">Insere os textos traduzidos nos balões.</p>
                             </div>
                         </div>
                         <div class="flex gap-3 items-start">
-                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-pink-400 flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4"></i></div>
+                            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-amber-400 flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-4 h-4"></i></div>
                             <div>
                                 <h4 class="font-semibold text-sm">Quality Checker</h4>
                                 <p class="text-xs text-gray-500 mt-0.5">Garante que o capítulo saia 100% perfeito.</p>
@@ -417,7 +382,7 @@
                     <i data-lucide="sparkles" class="w-10 h-10 text-yellow-400 animate-pulse"></i>
                     <h3 class="font-bold text-lg">Como se candidatar?</h3>
                     <p class="text-gray-400 text-xs sm:text-sm max-w-xs">Basta clicar no botão abaixo, entrar no nosso servidor do Discord e abrir um ticket na aba de recrutamento!</p>
-                    <a href="https://discord.gg/xTHuFMCSbt" target="_blank" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-blue-600/15 transition-all">
+                    <a href="https://discord.gg/xTHuFMCSbt" target="_blank" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-semibold py-3 px-6 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-amber-600/15 transition-all">
                         <i data-lucide="message-square" class="w-4 h-4"></i> Chamar no Discord
                     </a>
                 </div>
@@ -426,40 +391,40 @@
     </section>
 
     <!-- Rodapé -->
-    <footer class="border-t border-white/5 bg-[#07090e] relative z-10 pt-16 pb-8">
+    <footer class="border-t border-white/5 bg-[#111113] relative z-10 pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div class="space-y-4 md:col-span-2">
-                    <span class="text-xl font-black bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent uppercase tracking-wider">Kokoro Scans</span>
+                    <span class="text-xl font-black bg-gradient-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent uppercase tracking-wider">Kokoro Scans</span>
                     <p class="text-gray-400 text-sm max-w-sm">Dedicados a trazer traduções impecáveis de mangás para a comunidade brasileira.</p>
                 </div>
                 <div>
                     <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Links Rápidos</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="#home" class="hover:text-blue-400 transition-colors">Início</a></li>
-                        <li><a href="#sobre" class="hover:text-blue-400 transition-colors">Sobre Nós</a></li>
-                        <li><a href="#projetos" class="hover:text-blue-400 transition-colors">Projetos</a></li>
-                        <li><a href="#equipe" class="hover:text-blue-400 transition-colors">Equipe</a></li>
-                        <li><a href="dmca.html" class="hover:text-blue-400 transition-colors">Aviso de DMCA</a></li>
-                        <li><a href="politica.html" class="hover:text-blue-400 transition-colors">Política de Uso</a></li>
-                        <li><a href="parcerias.html" class="hover:text-blue-400 transition-colors">Parcerias</a></li>
-                        <li><a href="faq.html" class="hover:text-blue-400 transition-colors">Perguntas Frequentes</a></li>
+                        <li><a href="#home" class="hover:text-amber-400 transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-amber-400 transition-colors">Sobre Nós</a></li>
+                        <li><a href="#projetos" class="hover:text-amber-400 transition-colors">Projetos</a></li>
+                        <li><a href="#equipe" class="hover:text-amber-400 transition-colors">Equipe</a></li>
+                        <li><a href="dmca.html" class="hover:text-amber-400 transition-colors">Aviso de DMCA</a></li>
+                        <li><a href="politica.html" class="hover:text-amber-400 transition-colors">Política de Uso</a></li>
+                        <li><a href="parcerias.html" class="hover:text-amber-400 transition-colors">Parcerias</a></li>
+                        <li><a href="faq.html" class="hover:text-amber-400 transition-colors">Perguntas Frequentes</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Comunidade</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="https://discord.gg/xTHuFMCSbt" target="_blank" class="hover:text-blue-400 transition-colors">Discord Oficial</a></li>
-                        <li><a href="https://mangadex.org/group/29c3077c-7a2c-4feb-bcf4-e02d65dfefd4/kokoroscans?tab=informacoes" target="_blank" class="hover:text-blue-400 transition-colors">MangaDex</a></li>
+                        <li><a href="https://discord.gg/xTHuFMCSbt" target="_blank" class="hover:text-amber-400 transition-colors">Discord Oficial</a></li>
+                        <li><a href="https://mangadex.org/group/29c3077c-7a2c-4feb-bcf4-e02d65dfefd4/kokoroscans?tab=informacoes" target="_blank" class="hover:text-amber-400 transition-colors">MangaDex</a></li>
                         <li><a href="https://sakuramangas.org/scans/kokoroscans/">Sakura Mangas</a></li>
-                        <li><a href="https://mangadex.org/user/me" target="_blank" class="hover:text-blue-400 transition-colors">MangaDex User</a></li>
+                        <li><a href="https://mangadex.org/user/me" target="_blank" class="hover:text-amber-400 transition-colors">MangaDex User</a></li>
                     </ul>
                 </div>
             </div>
             
             <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
                 <p>&copy; <span x-text="new Date().getFullYear()"></span> Kokoro Scans. Todos os direitos reservados aos respectivos autores.</p>
-                <p class="flex items-center gap-1">Feito com <i data-lucide="heart" class="w-3.5 h-3.5 text-red-500 fill-red-500"></i> para a comunidade.</p>
+                <p class="flex items-center gap-1">Feito com <i data-lucide="heart" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i> para a comunidade.</p>
             </div>
         </div>
     </footer>
@@ -469,7 +434,7 @@
             x-show="showScrollTop"
             x-transition
             @window.scroll.window="showScrollTop = (window.pageYOffset > 500)"
-            class="fixed bottom-6 right-6 z-40 bg-blue-600 hover:bg-blue-500 text-white p-3 rounded-full shadow-xl focus:outline-none transition-all transform hover:scale-110">
+            class="fixed bottom-6 right-6 z-40 bg-amber-600 hover:bg-amber-500 text-white p-3 rounded-full shadow-xl focus:outline-none transition-all transform hover:scale-110">
         <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
 
