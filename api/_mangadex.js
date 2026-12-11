@@ -153,9 +153,12 @@ async function mangas(ids) {
 }
 async function catalog() {
   const cs = await chapters();
-  const ids = [...new Set(cs.map(c => c.mangaId))];
+  const ids = [...new Set([
+    ...cs.map(c => c.mangaId),
+    ...projects.filter(p => p.pagina).map(p => p.mangadex_id),
+  ])];
   const ms = await mangas(ids);
-  return ms.map(m => {
+  return ms.filter(m => m.pagina).map(m => {
     const own = cs.filter(c => c.mangaId === m.id).sort(chapterSort);
     const recent = [...own].sort((a, b) => Date.parse(b.publicadoEm) - Date.parse(a.publicadoEm))[0];
     return { ...m, capitulos: own.length, ultimoCapitulo: own[0]?.numero || '', ultima_atualizacao: recent?.data || '', ultimoLancamento: recent?.publicadoEm || '' };
