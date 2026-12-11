@@ -40,5 +40,7 @@ test('pagina o feed, filtra o grupo e deduplica republicações', async () => {
     assert.equal(catalog[0].capitulos, 101);
     assert.equal(catalog[0].ultimoCapitulo, '101');
     assert.equal(catalog[0].sinopse.startsWith('O Templo'), true);
+    assert.equal(catalog[0].pagina, '/mangas/jukai.html');
+    assert.match(catalog[0].capa, /^\/api\/capa\?manga=/);
   } finally { global.fetch = originalFetch; }
 });
