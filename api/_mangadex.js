@@ -5,7 +5,7 @@ const CONFIG = Object.freeze({
   GROUP_ID: '29c3077c-7a2c-4feb-bcf4-e02d65dfefd4',
   GROUP_NAME: 'KokoroScans',
   LANGUAGE: 'pt-br',
-  CONTENT_RATINGS: ['safe'],
+  CONTENT_RATINGS: ['safe', 'suggestive', 'erotica', 'pornographic'],
   CACHE_DURATION: 300000,
   META_DURATION: 86400000,
 });
