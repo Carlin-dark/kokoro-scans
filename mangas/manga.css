@@ -856,3 +856,137 @@ h1 {
         transition-duration: 0.01ms;
     }
 }
+
+/* Cabeçalho compartilhado das páginas individuais */
+.manga-header {
+    --banner-opacity: 1;
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    height: clamp(104px, 12vw, 152px);
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    background: #252527;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.manga-header::before,
+.manga-header::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.manga-header::before {
+    background: url("../assets/images/image/82269e9ba960ed22/0c88b5633fac9e0d7afbcac01cc8f5db.jpg") center 48% / cover no-repeat;
+    filter: grayscale(1) blur(3px);
+    transform: scale(1.04);
+    opacity: var(--banner-opacity);
+    transition: opacity 90ms linear;
+}
+
+.manga-header::after {
+    background: linear-gradient(90deg, rgba(20, 20, 22, 0.74), rgba(24, 24, 26, 0.48) 55%, rgba(20, 20, 22, 0.72));
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.manga-header-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(1024px, calc(100% - 40px));
+    height: 100%;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-inline: auto;
+    padding-bottom: 20px;
+}
+
+.manga-home {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    background: rgba(24, 24, 26, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #f5f5f5;
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.manga-home:hover {
+    border-color: #e5e5e5;
+    background: #454549;
+}
+
+.manga-header-brand {
+    padding-bottom: 9px;
+    color: #f5f5f5;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 8px #111;
+}
+
+/* Tema cinzento, mantendo a estrutura e as dimensões existentes */
+:root {
+    --blue: #d4d4d8;
+    --muted: #a3a3a3;
+    --line: rgba(255, 255, 255, 0.14);
+    background: #171719;
+    color: #f3f3f3;
+}
+
+body {
+    background: radial-gradient(ellipse at 12% 0%, rgba(170, 170, 170, 0.08), transparent 34rem),
+                radial-gradient(ellipse at 100% 65%, rgba(190, 190, 190, 0.055), transparent 32rem),
+                #171719;
+}
+
+a:focus-visible { outline-color: #f5f5f5; }
+.manga-page { padding-top: 24px; }
+.series-card, .chapter-card { border-color: #444448; background: rgba(32, 32, 35, 0.96); }
+.series-card::before { background: rgba(180, 180, 180, 0.08); }
+.cover-frame, .genre-tag { border-color: #48484c; background-color: #29292d; }
+.media-badge { border-color: #6b6b70; color: #e4e4e7; }
+.project-label, .chapter-title .icon, .chapter-number,
+.chapter-action, .synopsis-toggle, .secondary-link:hover { color: #d4d4d8; }
+.read-button { background: #55555a; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22); }
+.read-button:hover { background: #6b6b70; }
+.share-button, .metadata-badge, .chapter-total, .share-toast {
+    border-color: #515156;
+    background: #2b2b2f;
+}
+.share-button:hover { border-color: #77777d; background: #3c3c42; }
+.metadata-badge.is-active, .metadata-badge.is-finished {
+    border-color: #77777d;
+    background: #38383d;
+    color: #e4e4e7;
+}
+.featured-quote { border-left-color: #a1a1aa; background: rgba(220, 220, 220, 0.05); }
+.synopsis-toggle:hover, .chapter-row:hover .chapter-name,
+.chapter-row:hover .chapter-action { color: #fff; }
+.info-divider { background: #48484c; }
+.chapter-list { border-top-color: #48484c; }
+.chapter-row { border-bottom-color: #444448; }
+.chapter-number { border-color: #68686f; background: #34343a; }
+
+@media (max-width: 680px) {
+    .manga-header { height: 104px; }
+    .manga-header-inner { width: min(100% - 24px, 560px); padding-bottom: 12px; }
+    .manga-header-brand { font-size: 0.7rem; letter-spacing: 0.07em; }
+    .manga-page { padding-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .manga-header::before, .manga-home { transition: none; }
+}

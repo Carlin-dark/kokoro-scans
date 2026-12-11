@@ -1,4 +1,18 @@
 (() => {
+  const header = document.querySelector('[data-manga-header]');
+  if (header) {
+    let scheduled = false;
+    const updateHeader = () => {
+      const distance = Math.max(180, header.offsetHeight * 1.8);
+      header.style.setProperty('--banner-opacity', String(1 - Math.min(1, window.scrollY / distance)));
+      scheduled = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!scheduled) { scheduled = true; requestAnimationFrame(updateHeader); }
+    }, { passive: true });
+    window.addEventListener('pageshow', updateHeader);
+    updateHeader();
+  }
   const slug = document.body.dataset.mangaSlug || location.pathname.split('/').pop().replace(/\.html$/, '');
   const list = document.querySelector('[data-chapter-list]');
   const total = document.querySelector('.chapter-total');
