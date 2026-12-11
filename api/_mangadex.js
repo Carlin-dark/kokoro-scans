@@ -1,6 +1,3 @@
-const fs = require('node:fs');
-const path = require('node:path');
-
 const CONFIG = Object.freeze({
   API_URL: 'https://api.mangadex.org',
   COVER_URL: 'https://uploads.mangadex.org/covers',
@@ -14,7 +11,7 @@ const CONFIG = Object.freeze({
 });
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const cache = new Map();
-const projects = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'mangas.json'), 'utf8'));
+const projects = require('../mangas.json');
 
 function add(params, key, value) {
   if (Array.isArray(value)) value.forEach(item => params.append(`${key}[]`, item));
@@ -122,19 +119,21 @@ async function chapters() {
 }
 function cover(item) {
   const file = relation(item, 'cover_art')?.attributes?.fileName;
-  return typeof file === 'string' && /^[\w.-]+$/.test(file) ? `${CONFIG.COVER_URL}/${item.id}/${file}.512.jpg` : '';
+  if (typeof file !== 'string' || !/^[\w.-]+\.(?:jpg|jpeg|png|webp)$/i.test(file)) return '';
+  const params = new URLSearchParams({ manga: item.id, arquivo: file });
+  return `/api/capa?${params}`;
 }
 function title(a) { return text(a.title?.['pt-br']) || text(a.title?.en) || Object.values(a.title || {}).map(text).find(Boolean) || ''; }
 function metadata(item) {
   const a = item.attributes || {};
   const p = projects.find(x => x.mangadex_id === item.id);
-  const pagina = p?.pagina && /^\/mangas\/[a-z0-9-]+\.html$/.test(p.pagina) && fs.existsSync(path.join(__dirname, '..', p.pagina.slice(1))) ? p.pagina : '';
+  const pagina = p?.pagina && /^\/mangas\/[a-z0-9-]+\.html$/.test(p.pagina) ? p.pagina : '';
   const coverUrl = text(p?.capa) || cover(item);
   const names = type => [...new Set((item.relationships || []).filter(r => r.type === type).map(r => text(r.attributes?.name)).filter(Boolean))];
   return {
     id: item.id, slug: p?.slug || '', pagina, titulo: text(p?.titulo) || title(a), titulosAlternativos: a.altTitles || [],
     sinopse: text(p?.sinopse) || text(a.description?.['pt-br']) || 'Sinopse em português ainda não adicionada.',
-    capa: /^https:\/\//.test(coverUrl) ? coverUrl : '', autores: names('author'), artistas: names('artist'),
+    capa: /^https:\/\//.test(coverUrl) || coverUrl.startsWith('/api/capa?') ? coverUrl : '', autores: names('author'), artistas: names('artist'),
     ano: Number.isInteger(a.year) ? a.year : null, generos: (a.tags || []).filter(t => ['genre', 'theme', 'format'].includes(t.attributes?.group)).map(t => text(t.attributes?.name?.['pt-br']) || text(t.attributes?.name?.en)).filter(Boolean),
     demografia: text(a.publicationDemographic), statusObra: ({ ongoing: 'Em publicação', completed: 'Concluído', hiatus: 'Em hiato', cancelled: 'Cancelado' })[a.status] || '',
     status: text(p?.status) || 'Não definido', mangadex_url: `${CONFIG.WEBSITE_URL}/title/${item.id}`, sakura_url: /^https:\/\/sakuramangas\.org\//.test(p?.sakura_url || '') ? p.sakura_url : '',
