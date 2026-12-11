@@ -132,7 +132,7 @@
   const toast = document.querySelector('[data-toast]');
   shareButton?.addEventListener('click', async () => {
     const slug = document.body.dataset.mangaSlug;
-    const url = slug ? `${location.origin}/api/compartilhar?slug=${encodeURIComponent(slug)}` : location.href;
+    const url = slug ? `${location.origin}/api/compartilhar?slug=${encodeURIComponent(slug)}&v=3` : location.href;
     try {
       if (navigator.share) await navigator.share({
         title: document.querySelector('h1')?.textContent || 'Kokoro Scans',
