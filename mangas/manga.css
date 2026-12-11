@@ -887,7 +887,7 @@ h1 {
 }
 
 .manga-header::after {
-    background: linear-gradient(90deg, rgba(20, 20, 22, 0.74), rgba(24, 24, 26, 0.48) 55%, rgba(20, 20, 22, 0.72));
+    background: linear-gradient(90deg, rgba(24, 22, 17, 0.78), rgba(51, 43, 29, 0.44) 55%, rgba(20, 20, 22, 0.72));
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
 }
@@ -923,7 +923,7 @@ h1 {
 }
 
 .manga-home:hover {
-    border-color: #e5e5e5;
+    border-color: #e8bc5b;
     background: #454549;
 }
 
@@ -939,7 +939,7 @@ h1 {
 
 /* Tema cinzento, mantendo a estrutura e as dimensões existentes */
 :root {
-    --blue: #d4d4d8;
+    --blue: #e8bc5b;
     --muted: #a3a3a3;
     --line: rgba(255, 255, 255, 0.14);
     background: #171719;
@@ -952,33 +952,33 @@ body {
                 #171719;
 }
 
-a:focus-visible { outline-color: #f5f5f5; }
+a:focus-visible { outline-color: #e8bc5b; }
 .manga-page { padding-top: 24px; }
 .series-card, .chapter-card { border-color: #444448; background: rgba(32, 32, 35, 0.96); }
 .series-card::before { background: rgba(180, 180, 180, 0.08); }
 .cover-frame, .genre-tag { border-color: #48484c; background-color: #29292d; }
-.media-badge { border-color: #6b6b70; color: #e4e4e7; }
+.media-badge { border-color: #ad8c45; color: #f7da91; }
 .project-label, .chapter-title .icon, .chapter-number,
-.chapter-action, .synopsis-toggle, .secondary-link:hover { color: #d4d4d8; }
-.read-button { background: #55555a; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22); }
-.read-button:hover { background: #6b6b70; }
+.chapter-action, .synopsis-toggle, .secondary-link:hover { color: #e8bc5b; }
+.read-button { background: #aa7c2d; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22); color: #181818; }
+.read-button:hover { background: #e8bc5b; }
 .share-button, .metadata-badge, .chapter-total, .share-toast {
     border-color: #515156;
     background: #2b2b2f;
 }
 .share-button:hover { border-color: #77777d; background: #3c3c42; }
 .metadata-badge.is-active, .metadata-badge.is-finished {
-    border-color: #77777d;
-    background: #38383d;
-    color: #e4e4e7;
+    border-color: #9b7c3e;
+    background: #403626;
+    color: #f7da91;
 }
-.featured-quote { border-left-color: #a1a1aa; background: rgba(220, 220, 220, 0.05); }
+.featured-quote { border-left-color: #e8bc5b; background: rgba(232, 188, 91, 0.06); }
 .synopsis-toggle:hover, .chapter-row:hover .chapter-name,
 .chapter-row:hover .chapter-action { color: #fff; }
 .info-divider { background: #48484c; }
 .chapter-list { border-top-color: #48484c; }
 .chapter-row { border-bottom-color: #444448; }
-.chapter-number { border-color: #68686f; background: #34343a; }
+.chapter-number { border-color: #9b7c3e; background: #403626; }
 
 @media (max-width: 680px) {
     .manga-header { height: 104px; }
