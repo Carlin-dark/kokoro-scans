@@ -44,3 +44,38 @@ test('pagina o feed, filtra o grupo e deduplica republicações', async () => {
     assert.match(catalog[0].capa, /^\/api\/capa\?manga=/);
   } finally { global.fetch = originalFetch; }
 });
+
+test('inclui projetos cadastrados sem capítulos no catálogo', async () => {
+  const mangaIds = [
+    'a08d63ba-c412-4a7b-94b8-ef65bf2e2a30',
+    'd1999bfa-ca58-4d90-b80f-8380b47057e7',
+    '9f652434-2d30-49b0-9375-ba07de981c70',
+  ];
+  const originalFetch = global.fetch;
+  global.fetch = async url => {
+    const parsed = new URL(url);
+    if (parsed.pathname === '/chapter') return { ok: true, json: async () => ({ result: 'ok', data: [], total: 0 }) };
+    const ids = parsed.searchParams.getAll('ids[]');
+    return { ok: true, json: async () => ({
+      result: 'ok',
+      data: ids.map(id => ({
+        id,
+        attributes: { title: { en: 'Test' }, description: {}, tags: [], status: 'ongoing' },
+        relationships: [],
+      })),
+    }) };
+  };
+  try {
+    delete require.cache[require.resolve('../api/_mangadex')];
+    const api = require('../api/_mangadex');
+    const catalog = await api.catalog();
+    for (const id of mangaIds) {
+      const project = catalog.find(item => item.id === id);
+      assert.ok(project, `expected project ${id} in catalog`);
+      assert.equal(project.capitulos, 0);
+    }
+  } finally {
+    global.fetch = originalFetch;
+    delete require.cache[require.resolve('../api/_mangadex')];
+  }
+});
