@@ -325,6 +325,11 @@ h1 {
         transition-duration: 0.01ms !important;
     }
 }
+.read-button[hidden]{display:none}
+.chapter-links{display:flex;gap:10px;flex-wrap:wrap;font-size:.75rem}
+.chapter-links a{color:#e8bc5b;border:1px solid #515156;border-radius:8px;padding:8px 10px;white-space:nowrap}
+.chapter-links a:hover{background:#403626;color:#fff}
+@media(max-width:680px){.chapter-links{width:100%;padding-left:42px}.chapter-row{flex-wrap:wrap}}
 
 .manga-page,
 .page-footer {

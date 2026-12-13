@@ -15,6 +15,12 @@
   }
   const slug = document.body.dataset.mangaSlug || location.pathname.split('/').pop().replace(/\.html$/, '');
   const list = document.querySelector('[data-chapter-list]');
+  const readButton = document.querySelector('.read-button');
+  if (readButton) {
+    const start = document.createElement('a'); start.className = 'read-button'; start.dataset.startReading = ''; start.textContent = 'Começar leitura'; start.hidden = true;
+    const resume = document.createElement('a'); resume.className = 'read-button'; resume.dataset.continueReading = ''; resume.textContent = 'Continuar leitura'; resume.hidden = true;
+    readButton.before(start, resume);
+  }
   const total = document.querySelector('.chapter-total');
   const synopsis = document.querySelector('[data-synopsis]');
   const toggle = document.querySelector('[data-synopsis-toggle]');
@@ -102,14 +108,23 @@
     list.replaceChildren();
     if (total) total.textContent = `Total: ${chapters.length}`;
     if (!chapters.length) { message('Nenhum capítulo publicado pela equipe até agora.'); return; }
+    const slugPath = encodeURIComponent(slug);
+    const valid = chapters.filter(chapter => chapter.id && chapter.mangaId);
+    const start = document.querySelector('[data-start-reading]');
+    if (start && valid.length) { start.hidden = false; start.href = `/ler/${slugPath}/${valid[valid.length - 1].id}`; }
+    const current = cacheRead(`kokoro-reader-progress-${valid[0]?.mangaId}`);
+    const resume = document.querySelector('[data-continue-reading]');
+    if (resume && valid.some(c => c.id === current?.chapterId)) { resume.hidden = false; resume.href = `/ler/${slugPath}/${current.chapterId}?pagina=${current.page || 1}`; }
     for (const chapter of chapters) {
-      const row = document.createElement('a'); row.className = 'chapter-row'; row.href = chapter.url; row.target = '_blank'; row.rel = 'noopener noreferrer';
+      const row = document.createElement('div'); row.className = 'chapter-row';
       const number = document.createElement('span'); number.className = 'chapter-number'; number.textContent = chapter.numero || '★';
       const copy = document.createElement('span'); copy.className = 'chapter-copy';
       const name = document.createElement('span'); name.className = 'chapter-name'; name.textContent = chapter.numero ? `Capítulo ${chapter.numero}${chapter.titulo ? ` · ${chapter.titulo}` : ''}` : (chapter.titulo || 'Capítulo especial');
       const sub = document.createElement('span'); sub.className = 'chapter-subtitle'; sub.textContent = ['Kokoro Scans · Português (BR)', chapter.volume && `Volume ${chapter.volume}`, chapter.data].filter(Boolean).join(' · ');
-      const action = document.createElement('span'); action.className = 'chapter-action'; action.textContent = 'Ler ↗';
-      copy.append(name, sub); row.append(number, copy, action); list.append(row);
+      const actions = document.createElement('span'); actions.className = 'chapter-links';
+      if (chapter.id && chapter.mangaId) { const internal = document.createElement('a'); internal.href = `/ler/${slugPath}/${chapter.id}`; internal.textContent = 'Ler no site'; actions.append(internal); }
+      const external = document.createElement('a'); external.href = chapter.url; external.target = '_blank'; external.rel = 'noopener noreferrer'; external.textContent = 'MangaDex ↗'; actions.append(external);
+      copy.append(name, sub); row.append(number, copy, actions); list.append(row);
     }
   }
   async function init() {
