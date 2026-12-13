@@ -34,7 +34,22 @@
     const saver = prefs.quality === 'data-saver' && data.pagesSaver[index] ? data.pagesSaver[index] : null;
     img.src = `${data.baseUrl}/${saver ? 'data-saver' : 'data'}/${data.hash}/${encodeURIComponent(saver || data.pages[index])}`;
     img.alt = `Página ${index + 1} de ${total}`; img.decoding = 'async'; img.loading = index <= page ? 'eager' : 'lazy';
-    img.addEventListener('error', () => { img.replaceWith(Object.assign(document.createElement('p'), { className: 'image-error', textContent: `Não foi possível carregar a página ${index + 1}. Abra o capítulo no MangaDex ou tente novamente.` })); });
+    img.addEventListener('error', () => {
+      const box = document.createElement('div'); box.className = 'image-error';
+      const message = document.createElement('p'); message.textContent = `Não foi possível carregar a página ${index + 1}. O servidor de imagens pode estar indisponível ou impedir a exibição neste site.`;
+      const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Tentar novamente';
+      retry.onclick = async () => {
+        retry.disabled = true; retry.textContent = 'Atualizando acesso...';
+        try {
+          const response = await fetch(`/api/leitura?slug=${encodeURIComponent(slug)}&capitulo=${encodeURIComponent(chapterId)}&t=${Date.now()}`, { cache: 'no-store' });
+          const refreshed = await response.json(); if (!response.ok) throw new Error(refreshed.error);
+          data.baseUrl = refreshed.baseUrl; data.hash = refreshed.hash; data.pages = refreshed.pages; data.pagesSaver = refreshed.pagesSaver;
+          box.replaceWith(image(index));
+        } catch (error) { message.textContent = error.message || 'Falha ao atualizar o acesso.'; retry.disabled = false; retry.textContent = 'Tentar novamente'; }
+      };
+      const original = document.createElement('a'); original.href = data.chapter.url; original.target = '_blank'; original.rel = 'noopener noreferrer'; original.textContent = 'Ler no MangaDex ↗';
+      box.append(message, retry, original); img.replaceWith(box);
+    });
     return img;
   }
   function render() {
