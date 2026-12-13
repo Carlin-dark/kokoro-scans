@@ -30,9 +30,15 @@
     save();
   }
   function image(index, refresh = false) {
+    const frame = document.createElement('div'); frame.className = 'page-loading';
+    frame.setAttribute('role', 'status'); frame.setAttribute('aria-label', `Carregando página ${index + 1}`);
+    const indicator = document.createElement('span'); indicator.className = 'loading-book'; indicator.setAttribute('aria-hidden', 'true');
+    for (let side = 0; side < 3; side++) { const sheet = document.createElement('span'); sheet.className = 'loading-sheet'; indicator.append(sheet); }
+    const label = document.createElement('span'); label.className = 'sr-only'; label.textContent = `Carregando página ${index + 1}...`;
     const img = document.createElement('img');
     img.src = `/api/pagina?slug=${encodeURIComponent(slug)}&capitulo=${encodeURIComponent(chapterId)}&pagina=${index + 1}&qualidade=${encodeURIComponent(prefs.quality)}${refresh ? '&refresh=1' : ''}`;
     img.alt = `Página ${index + 1} de ${total}`; img.decoding = 'async'; img.loading = index <= page ? 'eager' : 'lazy';
+    img.addEventListener('load', () => { frame.classList.add('is-ready'); frame.removeAttribute('role'); frame.removeAttribute('aria-label'); indicator.remove(); label.remove(); });
     img.addEventListener('error', () => {
       const box = document.createElement('div'); box.className = 'image-error';
       const message = document.createElement('p'); message.textContent = `Não foi possível carregar a página ${index + 1}. O servidor de imagens pode estar indisponível ou impedir a exibição neste site.`;
@@ -45,9 +51,10 @@
         } catch (error) { message.textContent = error.message || 'Falha ao atualizar o acesso.'; retry.disabled = false; retry.textContent = 'Tentar novamente'; }
       };
       const original = document.createElement('a'); original.href = data.chapter.url; original.target = '_blank'; original.rel = 'noopener noreferrer'; original.textContent = 'Ler no MangaDex ↗';
-      box.append(message, retry, original); img.replaceWith(box);
+      box.append(message, retry, original); frame.replaceWith(box);
     });
-    return img;
+    frame.append(indicator, label, img);
+    return frame;
   }
   function render() {
     if (!data) return;
