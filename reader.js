@@ -29,10 +29,9 @@
     $('finished').hidden = page < total;
     save();
   }
-  function image(index) {
+  function image(index, refresh = false) {
     const img = document.createElement('img');
-    const saver = prefs.quality === 'data-saver' && data.pagesSaver[index] ? data.pagesSaver[index] : null;
-    img.src = `${data.baseUrl}/${saver ? 'data-saver' : 'data'}/${data.hash}/${encodeURIComponent(saver || data.pages[index])}`;
+    img.src = `/api/pagina?slug=${encodeURIComponent(slug)}&capitulo=${encodeURIComponent(chapterId)}&pagina=${index + 1}&qualidade=${encodeURIComponent(prefs.quality)}${refresh ? '&refresh=1' : ''}`;
     img.alt = `Página ${index + 1} de ${total}`; img.decoding = 'async'; img.loading = index <= page ? 'eager' : 'lazy';
     img.addEventListener('error', () => {
       const box = document.createElement('div'); box.className = 'image-error';
@@ -41,10 +40,8 @@
       retry.onclick = async () => {
         retry.disabled = true; retry.textContent = 'Atualizando acesso...';
         try {
-          const response = await fetch(`/api/leitura?slug=${encodeURIComponent(slug)}&capitulo=${encodeURIComponent(chapterId)}&t=${Date.now()}`, { cache: 'no-store' });
-          const refreshed = await response.json(); if (!response.ok) throw new Error(refreshed.error);
-          data.baseUrl = refreshed.baseUrl; data.hash = refreshed.hash; data.pages = refreshed.pages; data.pagesSaver = refreshed.pagesSaver;
-          box.replaceWith(image(index));
+          const replacement = image(index, true);
+          box.replaceWith(replacement);
         } catch (error) { message.textContent = error.message || 'Falha ao atualizar o acesso.'; retry.disabled = false; retry.textContent = 'Tentar novamente'; }
       };
       const original = document.createElement('a'); original.href = data.chapter.url; original.target = '_blank'; original.rel = 'noopener noreferrer'; original.textContent = 'Ler no MangaDex ↗';
@@ -57,7 +54,7 @@
     observer?.disconnect();
     const box = $('pages'); box.replaceChildren(); box.className = prefs.mode;
     if (prefs.mode === 'vertical') {
-      data.pages.forEach((_, i) => { const section = document.createElement('section'); section.dataset.page = i + 1; section.append(image(i)); box.append(section); });
+      Array.from({ length: total }, (_, i) => i).forEach(i => { const section = document.createElement('section'); section.dataset.page = i + 1; section.append(image(i)); box.append(section); });
       observer = new IntersectionObserver(entries => { const visible = entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0]; if (visible) { page = Number(visible.target.dataset.page); update(); } }, { threshold: [0.25, 0.5, 0.75] });
       box.querySelectorAll('section').forEach(el => observer.observe(el));
       requestAnimationFrame(() => box.querySelector(`[data-page="${page}"]`)?.scrollIntoView());
@@ -81,7 +78,7 @@
     try {
       const response = await fetch(`/api/leitura?slug=${encodeURIComponent(slug)}&capitulo=${encodeURIComponent(chapterId)}`);
       const result = await response.json(); if (!response.ok) throw new Error(result.error || 'Capítulo indisponível.');
-      data = result; total = data.pages.length;
+      data = result; total = data.pageCount;
       const requested = Number(new URLSearchParams(location.search).get('pagina'));
       const saved = readProgress(data.mangaId);
       page = Number.isInteger(requested) && requested > 0 ? requested : saved?.chapterId === chapterId ? saved.page : 1;
