@@ -9,6 +9,24 @@
   const progressKey = id => `kokoro-reader-progress-${id}`;
   const readProgress = id => { try { return JSON.parse(localStorage.getItem(progressKey(id)) || 'null'); } catch (_) { return null; } };
   const save = () => { if (!data) return; try { localStorage.setItem(progressKey(data.mangaId), JSON.stringify({ mangaId: data.mangaId, chapterId, page, total, percent: Math.round(page / total * 100), updatedAt: new Date().toISOString(), state: page >= total ? 'completed' : 'reading' })); } catch (_) {} };
+  const customSelects = [];
+  function closeSelects(except) { for (const item of customSelects) if (item !== except) { item.list.hidden = true; item.button.setAttribute('aria-expanded', 'false'); } }
+  function enhanceSelects() {
+    for (const select of document.querySelectorAll('#settings select')) {
+      const shell = document.createElement('span'); shell.className = 'custom-select';
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'select-trigger'; button.setAttribute('aria-haspopup', 'listbox'); button.setAttribute('aria-expanded', 'false');
+      const value = document.createElement('span'); const arrow = document.createElement('span'); arrow.className = 'select-chevron'; arrow.setAttribute('aria-hidden', 'true'); button.append(value, arrow);
+      const list = document.createElement('span'); list.className = 'select-options'; list.setAttribute('role', 'listbox'); list.hidden = true;
+      for (const option of select.options) { const choice = document.createElement('button'); choice.type = 'button'; choice.className = 'select-option'; choice.setAttribute('role', 'option'); choice.dataset.value = option.value; choice.textContent = option.textContent; choice.addEventListener('click', e => { e.preventDefault(); select.value = option.value; select.dispatchEvent(new Event('change', { bubbles: true })); closeSelects(); button.focus(); }); list.append(choice); }
+      button.addEventListener('click', e => { e.preventDefault(); const open = list.hidden; closeSelects(); list.hidden = !open; button.setAttribute('aria-expanded', String(open)); if (open) list.querySelector('[aria-selected="true"]')?.focus(); });
+      button.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); closeSelects(shell.item); list.hidden = false; button.setAttribute('aria-expanded', 'true'); (e.key === 'ArrowDown' ? list.firstElementChild : list.lastElementChild)?.focus(); } });
+      list.addEventListener('keydown', e => { const options = [...list.children], index = options.indexOf(document.activeElement); if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeSelects(); button.focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); options[(index + (e.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length]?.focus(); } });
+      select.after(shell); shell.append(button, list); select.classList.add('native-select');
+      const item = { select, shell, button, list, value }; shell.item = item; customSelects.push(item);
+    }
+    document.addEventListener('click', e => { if (!e.target.closest('.custom-select')) closeSelects(); });
+  }
+  function syncSelects() { for (const item of customSelects) { item.value.textContent = item.select.selectedOptions[0]?.textContent || ''; for (const choice of item.list.children) choice.setAttribute('aria-selected', String(choice.dataset.value === item.select.value)); } }
   function applyPrefs() {
     document.body.dataset.background = prefs.background; document.body.dataset.fit = prefs.fit;
     document.body.classList.toggle('auto-hide', !!prefs.hideControls);
@@ -17,6 +35,7 @@
     for (const key of ['mode','direction','quality','fit','background','rightTap','maxWidth','gap']) $(key).value = prefs[key];
     for (const key of ['tapSides','firstPageAlone','hideControls']) $(key).checked = !!prefs[key];
     $('widthValue').textContent = `${prefs.maxWidth} px`; $('gapValue').textContent = `${prefs.gap} px`;
+    syncSelects();
   }
   function urlFor(c) { return `/ler/${slug}/${c.id}`; }
   function update() {
@@ -32,13 +51,11 @@
   function image(index, refresh = false) {
     const frame = document.createElement('div'); frame.className = 'page-loading';
     frame.setAttribute('role', 'status'); frame.setAttribute('aria-label', `Carregando página ${index + 1}`);
-    const indicator = document.createElement('span'); indicator.className = 'loading-book'; indicator.setAttribute('aria-hidden', 'true');
-    for (let side = 0; side < 3; side++) { const sheet = document.createElement('span'); sheet.className = 'loading-sheet'; indicator.append(sheet); }
     const label = document.createElement('span'); label.className = 'sr-only'; label.textContent = `Carregando página ${index + 1}...`;
     const img = document.createElement('img');
     img.src = `/api/pagina?slug=${encodeURIComponent(slug)}&capitulo=${encodeURIComponent(chapterId)}&pagina=${index + 1}&qualidade=${encodeURIComponent(prefs.quality)}${refresh ? '&refresh=1' : ''}`;
     img.alt = `Página ${index + 1} de ${total}`; img.decoding = 'async'; img.loading = index <= page ? 'eager' : 'lazy';
-    img.addEventListener('load', () => { frame.classList.add('is-ready'); frame.removeAttribute('role'); frame.removeAttribute('aria-label'); indicator.remove(); label.remove(); });
+    img.addEventListener('load', () => { frame.classList.add('is-ready'); frame.removeAttribute('role'); frame.removeAttribute('aria-label'); label.remove(); });
     img.addEventListener('error', () => {
       const box = document.createElement('div'); box.className = 'image-error';
       const message = document.createElement('p'); message.textContent = `Não foi possível carregar a página ${index + 1}. O servidor de imagens pode estar indisponível ou impedir a exibição neste site.`;
@@ -53,7 +70,7 @@
       const original = document.createElement('a'); original.href = data.chapter.url; original.target = '_blank'; original.rel = 'noopener noreferrer'; original.textContent = 'Ler no MangaDex ↗';
       box.append(message, retry, original); frame.replaceWith(box);
     });
-    frame.append(indicator, label, img);
+    frame.append(label, img);
     return frame;
   }
   function render() {
@@ -124,6 +141,7 @@
     const rightAction = prefs.rightTap === 'auto' ? (prefs.direction === 'rtl' ? -1 : 1) : prefs.rightTap === 'next' ? 1 : -1;
     go(x > 0.6 ? rightAction : -rightAction);
   });
-  document.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'Escape') { $('settings').hidden = $('chaptersPanel').hidden = true; return; } if (!data || prefs.mode === 'vertical') return; const map = { ArrowRight: prefs.direction === 'rtl' ? -1 : 1, ArrowLeft: prefs.direction === 'rtl' ? 1 : -1 }; if (map[e.key]) { e.preventDefault(); go(map[e.key]); } if (e.key === 'Home') { e.preventDefault(); page = 1; render(); } if (e.key === 'End') { e.preventDefault(); page = total; render(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSelects(); $('settings').hidden = $('chaptersPanel').hidden = true; return; } if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || document.activeElement?.closest('#settings, #chaptersPanel') || e.altKey || e.ctrlKey || e.metaKey) return; if (!data || prefs.mode === 'vertical') return; const map = { ArrowRight: prefs.direction === 'rtl' ? -1 : 1, ArrowLeft: prefs.direction === 'rtl' ? 1 : -1 }; if (map[e.key]) { e.preventDefault(); go(map[e.key]); } if (e.key === 'Home') { e.preventDefault(); page = 1; render(); } if (e.key === 'End') { e.preventDefault(); page = total; render(); } });
+  enhanceSelects();
   init();
 })();
