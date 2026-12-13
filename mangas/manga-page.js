@@ -100,7 +100,7 @@
     const fallbackUrl = document.body.dataset.fallbackChapter;
     if (/^https:\/\/mangadex\.org\/chapter\/[0-9a-f-]{36}$/i.test(fallbackUrl || '') && !chapters.some(chapter => chapter.url === fallbackUrl)) {
       chapters = [...chapters, {
-        numero: document.body.dataset.fallbackChapterTitle ? '' : '0',
+        numero: document.body.dataset.fallbackChapterNumber || (document.body.dataset.fallbackChapterTitle ? '' : '0'),
         titulo: document.body.dataset.fallbackChapterTitle || '',
         url: fallbackUrl
       }];
