@@ -72,6 +72,14 @@ Para consultar vagas e informações de recrutamento, visite o site oficial ou e
 
 ## Integração com o MangaDex
 
+### Leitor integrado
+
+Os capítulos disponíveis da Kokoro Scans agora têm links “Ler no site” e “MangaDex”. A rota `/ler/{slug}/{chapterId}` usa a função `/api/leitura`, que valida o slug, UUID, obra e associação ao grupo a partir do feed filtrado antes de solicitar os dados temporários do MangaDex@Home. As páginas são carregadas diretamente do servidor devolvido pelo MangaDex. O leitor usa o tema cinza escuro e dourado da página da obra, salva o progresso e as preferências no navegador e aceita `?pagina=N` para compartilhar uma posição.
+
+Em Configurações, “Tocar nos lados da página para avançar ou voltar” pode ser ligado ou desligado. Com leitura da direita para a esquerda, o lado esquerdo avança e o direito volta; com leitura da esquerda para a direita, ocorre o inverso. No modo vertical, os toques laterais ficam inativos para preservar a rolagem.
+
+Os testes locais cobrem os filtros existentes da API. A integração real com MangaDex@Home, o comportamento em dispositivos móveis e a disponibilidade das imagens precisam ser conferidos em uma implantação com acesso à API. O servidor da Vercel não armazena as imagens. Se o servidor de imagens bloquear o acesso externo, o leitor mostra o link para o capítulo original no MangaDex.
+
 O catálogo usa exclusivamente capítulos públicos, seguros, em `pt-br`, cujo relacionamento `scanlation_group` inclui a KokoroScans (`29c3077c-7a2c-4feb-bcf4-e02d65dfefd4`). A API consulta todas as páginas do feed, deduplica capítulos por obra, volume e número e consulta metadados das obras em lotes. Os cards dos projetos configurados abrem suas páginas HTML internas; os botões de leitura dos capítulos apontam para o MangaDex. Colaborações com o grupo são aceitas. Capítulos agendados ou indisponíveis não são mostrados. A página inicial não exibe uma seção de últimos lançamentos.
 
 As Vercel Functions estão em `api/`: `/api/projetos`, `/api/lancamentos`, `/api/manga?id=UUID`, `/api/capitulos?manga=UUID` e `/api/capa?manga=UUID&arquivo=NOME`. A rota de capas entrega as imagens pelo próprio domínio, usando apenas arquivos obtidos do relacionamento `cover_art` do MangaDex. O módulo `api/_mangadex.js` centraliza configuração, consultas, filtros e cache. As respostas públicas usam o cache compartilhado da CDN da Vercel por cinco minutos, com atualização em segundo plano; capas ficam em cache por 24 horas. Metadados ficam em cache de processo por até 24 horas, e o navegador conserva a última resposta válida para falhas temporárias. O cache em memória é apenas uma otimização; o funcionamento não depende dele.
