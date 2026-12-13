@@ -1,4 +1,4 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/ler/:slug/:capitulo", "destination": "/ler.html" }]
+  "rewrites": [{ "source": "/ler/:slug/:capitulo", "destination": "/ler" }]
 }
