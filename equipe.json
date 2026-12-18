@@ -12,8 +12,8 @@
     ]
   },
   {
-    "nome": "Litus obscurum - Revisor",
-    "cargo": "Revisor",
+    "nome": "Mirey - Revisora",
+    "cargo": "Revisora",
     "avatar": "https://cdn3.emoji.gg/emojis/72024-discord.gif",
     "funcoes": [
       "Revisão",
@@ -45,6 +45,22 @@
     "avatar": "https://cdn3.emoji.gg/emojis/72024-discord.gif",
     "funcoes": [
       "Tradutor"
+    ]
+  },
+  {
+    "nome": "Requiem - Tradutor",
+    "cargo": "Tradutor",
+    "avatar": "https://cdn3.emoji.gg/emojis/72024-discord.gif",
+    "funcoes": [
+      "Tradutor"
+    ]
+  },
+  {
+    "nome": "TAMA - Cleaner",
+    "cargo": "Cleaner",
+    "avatar": "https://cdn3.emoji.gg/emojis/72024-discord.gif",
+    "funcoes": [
+      "Cleaner"
     ]
   }
 ]
