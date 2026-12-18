@@ -56,7 +56,7 @@
     "id": 8,
     "titulo": "Daredemo Dakeru Kimi ga Suki",
     "slug": "daredemo-dakeru-kimi-ga-suki",
-    "status": "Ativo",
+    "status": "Cancelado",
     "sinopse": "Gotou começa a se interessar por Agawa, uma colega de classe de personalidade franca. Ao descobrir que ela não corresponde às suas expectativas, ele precisa repensar seus sentimentos e a relação entre os dois.",
     "mangadex_id": "a08d63ba-c412-4a7b-94b8-ef65bf2e2a30",
     "pagina": "/mangas/daredemo-dakeru-kimi-ga-suki.html",
@@ -66,7 +66,7 @@
     "id": 9,
     "titulo": "Junjou Gyaru wa Kanojo ja Nai noni",
     "slug": "junjou-gyaru-wa-kanojo-ja-nai-noni",
-    "status": "Ativo",
+    "status": "Cancelado",
     "sinopse": "Em um mundo onde as expectativas sociais sobre relacionamentos foram invertidas, Asahi tenta se adaptar a uma realidade inesperada. Sua colega Riria pede ajuda para lidar com a falta de experiência amorosa.",
     "mangadex_id": "d1999bfa-ca58-4d90-b80f-8380b47057e7",
     "pagina": "/mangas/junjou-gyaru-wa-kanojo-ja-nai-noni.html",
@@ -86,7 +86,7 @@
     "id": 11,
     "titulo": "The Emperor's Puppy",
     "slug": "the-emperors-puppy",
-    "status": "Ativo",
+    "status": "Finalizado",
     "sinopse": "Hari sonhava em renascer como princesa em outro mundo, mas acorda como uma cachorrinha falante no palácio de um imperador conhecido por sua crueldade. Agora ela precisa se adaptar à vida na corte e descobrir se um dia poderá voltar à forma humana.",
     "mangadex_id": "a7f97411-a9a1-402d-9f11-fcd0168ed556",
     "pagina": "/mangas/the-emperors-puppy.html",
@@ -121,5 +121,16 @@
     "mangadex_id": "55f1461b-b2e2-479b-82b6-b7e6babee52b",
     "pagina": "/mangas/rojiura-de-hirotta-onnanoko-ga-bad-end-go-no-otome-game-no-heroine-datta-ken.html",
     "capa": ""
-  }
+  },
+  {
+  "id": 15,
+  "titulo": "Boku no Ikezu na Konyakusha",
+  "slug": "boku-no-ikezu-na-konyakusha",
+  "status": "Ativo",
+  "sinopse": "Miyuki-san é uma jovem nascida em Kyoto. Meu relacionamento com ela não pode ser descrito como bom. Afinal... \"Você é muito bom em bajulação.\" Essas palavras são sinceras? Ou apenas da boca para fora?",
+  "mangadex_id": "ead3f958-0d01-4c1f-b605-620eacb8ead0",
+  "capitulo_inicial": "17.2",
+  "pagina": "/mangas/boku-no-ikezu-na-konyakusha.html",
+  "capa": ""
+}
 ]
